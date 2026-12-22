@@ -12,119 +12,299 @@
       <div class="hero-meta">
         <span class="eyebrow">Dept. of Oral Medicine &amp; Radiology • Rajarajeswari Dental College &amp; Hospital, Bengaluru</span>
         <h1>Foramen Tympanicum (Foramen Huschke) CBCT Autonomous AI Agent</h1>
-        <p>Upload your Scanora 3D Case Record Form CSV—or launch with the calibrated 100-patient benchmark cohort—to run automated Section 7.1 eligibility screening, dual-examiner Cohen&rsquo;s Kappa reliability, SPSS-equivalent biostatistics, 4 scientific figures, QA auditing, and thesis report export.</p>
+        <p>Run complete 100-patient statistical cohort studies from Case Record Form CSVs, or upload raw patient CBCT scans (DICOM / PNG / JPEG) across Axial, Sagittal, and Coronal planes for instant multiplanar AI morphometry and pre-operative surgical risk reporting.</p>
       </div>
       <div class="hero-actions">
         <a class="btn btn-ghost" href="/api/templates/blank-crf" download>Download Blank CRF CSV</a>
         <a class="btn btn-ghost" href="/api/templates/sample-dataset" download>Download Sample Input CSV</a>
       </div>
     </div>
+    <nav class="tab-nav" aria-label="Workbench Views">
+      <button id="tabBtnCohort" class="tab-btn active" data-tab="cohort">Cohort CSV Study Agent (100 Patients)</button>
+      <button id="tabBtnCbct" class="tab-btn" data-tab="cbct">Raw CBCT Scan AI Analyzer (Patient Scans)</button>
+    </nav>
   </header>
 
   <main class="container">
-    <section class="card upload-card">
-      <div class="upload-grid">
-        <label class="dropzone" id="dropzone" for="csvFileInput">
-          <input type="file" id="csvFileInput" accept=".csv,text/csv" hidden />
-          <div class="drop-icon">&#8679;</div>
-          <div class="drop-title" id="fileLabel">Drop your Scanora 3D Case Record Form (.csv) here or click to browse</div>
-          <div class="drop-sub">Supports the 25-column protocol CRF format (200 temporal bones, dual-examiner T1/T2 readings, axial &amp; sagittal mm)</div>
-        </label>
-        <div class="run-controls">
-          <button id="runUploadedBtn" class="btn btn-primary" disabled>Run AI on Uploaded CSV</button>
-          <button id="runSampleBtn" class="btn btn-accent">Run AI on Sample 100-Patient Cohort</button>
-          <div id="statusBanner" class="status-banner hidden" role="alert"></div>
+    <!-- ==================== TAB 1: COHORT CSV STUDY AGENT ==================== -->
+    <div id="tabPanelCohort" class="tab-panel">
+      <section class="card upload-card">
+        <div class="upload-grid">
+          <label class="dropzone" id="dropzone" for="csvFileInput">
+            <input type="file" id="csvFileInput" accept=".csv,text/csv" hidden />
+            <div class="drop-icon">&#8679;</div>
+            <div class="drop-title" id="fileLabel">Drop your Scanora 3D Case Record Form (.csv) here or click to browse</div>
+            <div class="drop-sub">Supports the 25-column protocol CRF format (200 temporal bones, dual-examiner T1/T2 readings, axial &amp; sagittal mm)</div>
+          </label>
+          <div class="run-controls">
+            <button id="runUploadedBtn" class="btn btn-primary" disabled>Run AI on Uploaded CSV</button>
+            <button id="runSampleBtn" class="btn btn-accent">Run AI on Sample 100-Patient Cohort</button>
+            <div id="statusBanner" class="status-banner hidden" role="alert"></div>
+          </div>
         </div>
+      </section>
+
+      <div id="resultsRoot" class="hidden">
+        <section class="export-bar">
+          <div class="run-mode-wrap">
+            <span id="runModeBadge" class="pill"></span>
+            <span id="runTimestamp" class="muted-sm"></span>
+          </div>
+          <div class="export-buttons">
+            <button id="downloadReportBtn" class="btn btn-outline">Download Thesis Report (.md)</button>
+            <button id="downloadSpssBtn" class="btn btn-outline">Download SPSS v25 Dataset (.csv)</button>
+            <button id="downloadTraceBtn" class="btn btn-outline">Download Audit Trace (.json)</button>
+          </div>
+        </section>
+
+        <section class="kpi-grid" id="kpiGrid"></section>
+
+        <section class="card">
+          <h2>Autonomous Agent Execution Trace (7-Stage ReAct Pipeline)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Stage</th><th>Agent Reasoning</th><th>Observation</th><th>Time</th></tr></thead>
+              <tbody id="traceBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="charts-grid">
+          <div class="card chart-card" id="chart1"></div>
+          <div class="card chart-card" id="chart2"></div>
+          <div class="card chart-card" id="chart3"></div>
+          <div class="card chart-card" id="chart4"></div>
+        </section>
+
+        <section class="card">
+          <h2>Populated Study Results Tables (SPSS v25 Exact Equivalent, &alpha; = 0.05)</h2>
+          <div class="tables-grid">
+            <div>
+              <h3>Table 1. Prevalence &amp; Laterality</h3>
+              <div class="table-wrap"><table id="table1"></table></div>
+            </div>
+            <div>
+              <h3>Table 2. Gender &amp; Age Group Associations</h3>
+              <div class="table-wrap"><table id="table2"></table></div>
+            </div>
+          </div>
+          <div class="tables-grid" style="margin-top: 18px;">
+            <div>
+              <h3>Table 3. Dimensions (mm) by Gender &amp; Side</h3>
+              <div class="table-wrap"><table id="table3"></table></div>
+            </div>
+            <div>
+              <h3>Table 4. Dual-Examiner Reliability &amp; Correlations</h3>
+              <div class="table-wrap"><table id="table4"></table></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Clinical Synthesis &amp; Discussion</h2>
+          <ul id="findingsList" class="findings-list"></ul>
+          <div id="discussionBox" class="discussion-box"></div>
+        </section>
+
+        <section class="card">
+          <h2>Autonomous Quality Assurance (QA) &amp; CONSORT Screening Gate</h2>
+          <div id="consortSummary" class="consort-summary"></div>
+          <div id="qaGrid" class="qa-grid"></div>
+        </section>
+
+        <section class="card">
+          <h2>Interactive Temporal Bone Explorer</h2>
+          <div class="explorer-controls">
+            <input id="searchInput" type="text" placeholder="Search Patient ID (e.g. FT-001)..." />
+            <select id="ftSelect"><option value="all">All FT Status</option><option value="Present">FT Present Only</option><option value="Absent">FT Absent Only</option></select>
+            <select id="sexSelect"><option value="all">All Sex</option><option value="Male">Male</option><option value="Female">Female</option></select>
+            <select id="sideSelect"><option value="all">Both Sides</option><option value="Right">Right</option><option value="Left">Left</option></select>
+            <span id="explorerCount" class="muted-sm"></span>
+          </div>
+          <div class="scroll-table">
+            <table>
+              <thead><tr><th>Patient ID</th><th>Age</th><th>Age Group</th><th>Sex</th><th>Side</th><th>FT Status</th><th>Morphology</th><th>Axial (mm)</th><th>Sagittal (mm)</th></tr></thead>
+              <tbody id="explorerBody"></tbody>
+            </table>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
 
-    <div id="resultsRoot" class="hidden">
-      <section class="export-bar">
-        <div class="run-mode-wrap">
-          <span id="runModeBadge" class="pill"></span>
-          <span id="runTimestamp" class="muted-sm"></span>
-        </div>
-        <div class="export-buttons">
-          <button id="downloadReportBtn" class="btn btn-outline">Download Thesis Report (.md)</button>
-          <button id="downloadSpssBtn" class="btn btn-outline">Download SPSS v25 Dataset (.csv)</button>
-          <button id="downloadTraceBtn" class="btn btn-outline">Download Audit Trace (.json)</button>
-        </div>
-      </section>
-
-      <section class="kpi-grid" id="kpiGrid"></section>
-
+    <!-- ==================== TAB 2: RAW CBCT SCAN AI ANALYZER ==================== -->
+    <div id="tabPanelCbct" class="tab-panel hidden">
       <section class="card">
-        <h2>Autonomous Agent Execution Trace (7-Stage ReAct Pipeline)</h2>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>#</th><th>Stage</th><th>Agent Reasoning</th><th>Observation</th><th>Time</th></tr></thead>
-            <tbody id="traceBody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="charts-grid">
-        <div class="card chart-card" id="chart1"></div>
-        <div class="card chart-card" id="chart2"></div>
-        <div class="card chart-card" id="chart3"></div>
-        <div class="card chart-card" id="chart4"></div>
-      </section>
-
-      <section class="card">
-        <h2>Populated Study Results Tables (SPSS v25 Exact Equivalent, &alpha; = 0.05)</h2>
-        <div class="tables-grid">
+        <div class="section-head-row">
           <div>
-            <h3>Table 1. Prevalence &amp; Laterality</h3>
-            <div class="table-wrap"><table id="table1"></table></div>
+            <h2 style="border:none; padding:0; margin:0 0 4px;">Raw Patient CBCT Scan Upload &amp; Protocol Configuration</h2>
+            <p class="muted-sm" style="margin:0;">Upload raw DICOM (<code>.dcm</code>) or exported Scanora 3D / ONDEMAND 3D slice images (<code>.png</code>, <code>.jpg</code>, <code>.bmp</code>, <code>.webp</code>) for multiplanar Foramen Tympanicum detection (&gt;0.01 mm) and morphometry.</p>
           </div>
-          <div>
-            <h3>Table 2. Gender &amp; Age Group Associations</h3>
-            <div class="table-wrap"><table id="table2"></table></div>
+          <div class="sample-btn-group">
+            <button id="loadSamplePosBtn" class="btn btn-accent">Load Sample Positive CBCT (3 Planes)</button>
+            <button id="loadSampleNegBtn" class="btn btn-outline">Load Sample Intact CBCT</button>
           </div>
         </div>
-        <div class="tables-grid" style="margin-top: 18px;">
-          <div>
-            <h3>Table 3. Dimensions (mm) by Gender &amp; Side</h3>
-            <div class="table-wrap"><table id="table3"></table></div>
+
+        <div class="cbct-meta-grid">
+          <label class="field">
+            <span>Patient ID</span>
+            <input id="cbctPatientId" type="text" value="FT-101" placeholder="e.g. FT-101" />
+          </label>
+          <label class="field">
+            <span>Age (Years, 7–75)</span>
+            <input id="cbctAge" type="number" min="1" max="110" value="28" />
+          </label>
+          <label class="field">
+            <span>Sex</span>
+            <select id="cbctSex"><option value="Female">Female</option><option value="Male">Male</option></select>
+          </label>
+          <label class="field">
+            <span>Temporal Bone Side</span>
+            <select id="cbctSide"><option value="Left">Left</option><option value="Right">Right</option></select>
+          </label>
+          <label class="field">
+            <span>Scanora 3D FOV (cm)</span>
+            <select id="cbctFov"><option value="13x14.5">13 &times; 14.5 cm (Full Skull)</option><option value="7.5x14.5">7.5 &times; 14.5 cm (Maxilla)</option></select>
+          </label>
+          <label class="field">
+            <span>Voxel Spacing (mm/px)</span>
+            <input id="cbctVoxelMm" type="number" step="0.01" min="0.05" max="2.0" value="0.20" />
+          </label>
+          <label class="field">
+            <span>Bone Threshold (Auto / Manual)</span>
+            <div class="range-row">
+              <input id="cbctThreshold" type="range" min="40" max="220" value="130" />
+              <label class="inline-chk"><input id="cbctAutoThresh" type="checkbox" checked /> Auto Otsu</label>
+            </div>
+          </label>
+          <div class="field">
+            <span>Section 7.1 Quality Flags</span>
+            <div class="chk-row">
+              <label class="inline-chk"><input id="cbctDistortion" type="checkbox" /> Distortion</label>
+              <label class="inline-chk"><input id="cbctArtifacts" type="checkbox" /> Artifacts</label>
+            </div>
           </div>
-          <div>
-            <h3>Table 4. Dual-Examiner Reliability &amp; Correlations</h3>
-            <div class="table-wrap"><table id="table4"></table></div>
+        </div>
+
+        <div class="symptom-bar">
+          <span class="symptom-label">Clinical Symptoms (Optional — for clinical correlation [1–3]):</span>
+          <label class="inline-chk"><input type="checkbox" class="cbct-symptom" value="Otalgia" /> Otalgia</label>
+          <label class="inline-chk"><input type="checkbox" class="cbct-symptom" value="Tinnitus" /> Tinnitus</label>
+          <label class="inline-chk"><input type="checkbox" class="cbct-symptom" value="Clicking" /> TMJ Clicking</label>
+          <label class="inline-chk"><input type="checkbox" class="cbct-symptom" value="Conductive Hearing Loss" /> Conductive Hearing Loss</label>
+          <label class="inline-chk"><input type="checkbox" class="cbct-symptom" value="Otorrhea / Salivary Discharge" /> Otorrhea / Salivary Discharge</label>
+        </div>
+
+        <div class="planes-upload-grid">
+          <div class="plane-box">
+            <div class="plane-header">
+              <strong>1. Axial Slice</strong>
+              <span class="plane-req">Required (Primary Detection)</span>
+            </div>
+            <label class="plane-drop" id="dropAxial" for="inputAxial">
+              <input id="inputAxial" type="file" accept=".dcm,.dicom,image/png,image/jpeg,image/webp,image/bmp" hidden />
+              <canvas id="previewAxial" class="preview-canvas hidden"></canvas>
+              <div id="placeholderAxial" class="plane-placeholder">
+                <div class="drop-icon">&#8679;</div>
+                <div>Drop Axial <code>.dcm</code> / <code>.png</code> / <code>.jpg</code></div>
+              </div>
+            </label>
+            <div id="infoAxial" class="plane-info muted-sm">No axial slice loaded</div>
+          </div>
+
+          <div class="plane-box">
+            <div class="plane-header">
+              <strong>2. Sagittal Slice</strong>
+              <span class="plane-opt">Recommended (Superoinferior mm)</span>
+            </div>
+            <label class="plane-drop" id="dropSagittal" for="inputSagittal">
+              <input id="inputSagittal" type="file" accept=".dcm,.dicom,image/png,image/jpeg,image/webp,image/bmp" hidden />
+              <canvas id="previewSagittal" class="preview-canvas hidden"></canvas>
+              <div id="placeholderSagittal" class="plane-placeholder">
+                <div class="drop-icon">&#8679;</div>
+                <div>Drop Sagittal <code>.dcm</code> / <code>.png</code> / <code>.jpg</code></div>
+              </div>
+            </label>
+            <div id="infoSagittal" class="plane-info muted-sm">Optional — confirms multiplanar presence &amp; height</div>
+          </div>
+
+          <div class="plane-box">
+            <div class="plane-header">
+              <strong>3. Coronal Slice</strong>
+              <span class="plane-opt">Optional (3rd-Plane Confirmation)</span>
+            </div>
+            <label class="plane-drop" id="dropCoronal" for="inputCoronal">
+              <input id="inputCoronal" type="file" accept=".dcm,.dicom,image/png,image/jpeg,image/webp,image/bmp" hidden />
+              <canvas id="previewCoronal" class="preview-canvas hidden"></canvas>
+              <div id="placeholderCoronal" class="plane-placeholder">
+                <div class="drop-icon">&#8679;</div>
+                <div>Drop Coronal <code>.dcm</code> / <code>.png</code> / <code>.jpg</code></div>
+              </div>
+            </label>
+            <div id="infoCoronal" class="plane-info muted-sm">Optional — rules out partial-volume artifacts</div>
           </div>
         </div>
-      </section>
 
-      <section class="card">
-        <h2>Clinical Synthesis &amp; Discussion</h2>
-        <ul id="findingsList" class="findings-list"></ul>
-        <div id="discussionBox" class="discussion-box"></div>
-      </section>
-
-      <section class="card">
-        <h2>Autonomous Quality Assurance (QA) &amp; CONSORT Screening Gate</h2>
-        <div id="consortSummary" class="consort-summary"></div>
-        <div id="qaGrid" class="qa-grid"></div>
-      </section>
-
-      <section class="card">
-        <h2>Interactive Temporal Bone Explorer</h2>
-        <div class="explorer-controls">
-          <input id="searchInput" type="text" placeholder="Search Patient ID (e.g. FT-001)..." />
-          <select id="ftSelect"><option value="all">All FT Status</option><option value="Present">FT Present Only</option><option value="Absent">FT Absent Only</option></select>
-          <select id="sexSelect"><option value="all">All Sex</option><option value="Male">Male</option><option value="Female">Female</option></select>
-          <select id="sideSelect"><option value="all">Both Sides</option><option value="Right">Right</option><option value="Left">Left</option></select>
-          <span id="explorerCount" class="muted-sm"></span>
-        </div>
-        <div class="scroll-table">
-          <table>
-            <thead><tr><th>Patient ID</th><th>Age</th><th>Age Group</th><th>Sex</th><th>Side</th><th>FT Status</th><th>Morphology</th><th>Axial (mm)</th><th>Sagittal (mm)</th></tr></thead>
-            <tbody id="explorerBody"></tbody>
-          </table>
+        <div class="cbct-action-row">
+          <button id="runCbctAnalysisBtn" class="btn btn-primary" disabled>Run AI CBCT Scan Analysis &amp; Generate Report</button>
+          <button id="clearCbctBtn" class="btn btn-outline">Reset Scans</button>
+          <div id="cbctStatusBanner" class="status-banner hidden" role="alert"></div>
         </div>
       </section>
+
+      <div id="cbctReportRoot" class="hidden">
+        <section id="cbctVerdictBanner" class="verdict-banner"></section>
+
+        <section class="export-bar">
+          <div class="run-mode-wrap">
+            <span id="cbctEligibilityBadge" class="pill"></span>
+            <span id="cbctReportMeta" class="muted-sm"></span>
+          </div>
+          <div class="export-buttons">
+            <button id="downloadCbctReportBtn" class="btn btn-outline">Download AI Radiology Report (.md)</button>
+            <button id="downloadCbctCrfBtn" class="btn btn-outline">Export Single-Patient CRF Row (.csv)</button>
+            <button id="printCbctReportBtn" class="btn btn-outline">Print / Save PDF</button>
+          </div>
+        </section>
+
+        <section class="kpi-grid" id="cbctKpiGrid"></section>
+
+        <section class="card">
+          <h2>Annotated Multiplanar CBCT Morphometry Overlays</h2>
+          <p class="muted-sm" style="margin-top:-6px; margin-bottom:14px;">Cyan dashed box = segmented tympanic plate cortex &bull; Red box = detected Foramen Tympanicum bony dehiscence (&gt;0.01 mm) &bull; Yellow crosshairs = linear millimeter calipers.</p>
+          <div id="annotatedPlanesGrid" class="annotated-grid"></div>
+        </section>
+
+        <section class="card">
+          <h2>Clinical Risk Assessment, Surgical Alerts &amp; Literature Comparison</h2>
+          <div id="cbctAlertsBox"></div>
+          <div class="tables-grid" style="margin-top:16px;">
+            <div>
+              <h3>Study Recommendations</h3>
+              <ul id="cbctRecommendationsList" class="findings-list"></ul>
+            </div>
+            <div>
+              <h3>Patient Dimensions vs Published CBCT Literature</h3>
+              <div class="table-wrap"><table id="cbctLitTable"></table></div>
+            </div>
+          </div>
+          <p class="disclaimer-box"><strong>Research Decision-Support Notice:</strong> Automated pixel-level CBCT morphometry is designed for study screening and quantitative documentation under the Rajarajeswari Dental College protocol. Final diagnostic and pre-operative decisions must be verified interactively across contiguous slices by a qualified Oral &amp; Maxillofacial Radiologist on ONDEMAND 3D / Scanora software.</p>
+        </section>
+
+        <section class="card">
+          <h2>6-Stage Autonomous CBCT Analysis Trace</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Stage</th><th>Agent Reasoning</th><th>Observation</th><th>Time</th></tr></thead>
+              <tbody id="cbctTraceBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
     </div>
   </main>
 
+  <script src="/cbct_dicom.js"></script>
   <script src="/app.js"></script>
 </body>
 </html>

@@ -1,47 +1,27 @@
 'use strict';
 
-let uploadedCsvText = '';
-let latestResult = null;
+// ===========================================================================
+// Tab Navigation
+// ===========================================================================
+const tabButtons = document.querySelectorAll('.tab-btn');
+const tabPanels = {
+  cohort: document.getElementById('tabPanelCohort'),
+  cbct: document.getElementById('tabPanelCbct'),
+};
 
-const csvFileInput = document.getElementById('csvFileInput');
-const dropzone = document.getElementById('dropzone');
-const fileLabel = document.getElementById('fileLabel');
-const runUploadedBtn = document.getElementById('runUploadedBtn');
-const runSampleBtn = document.getElementById('runSampleBtn');
-const statusBanner = document.getElementById('statusBanner');
-const resultsRoot = document.getElementById('resultsRoot');
-
-function showStatus(msg, isError = false) {
-  statusBanner.textContent = msg;
-  statusBanner.classList.remove('hidden', 'error');
-  if (isError) statusBanner.classList.add('error');
-}
-
-function hideStatus() {
-  statusBanner.classList.add('hidden');
-}
-
-function handleFile(file) {
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    uploadedCsvText = String(reader.result || '');
-    fileLabel.textContent = `Loaded: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
-    runUploadedBtn.disabled = false;
-    showStatus(`Ready to run Autonomous AI Agent on ${file.name}.`);
-  };
-  reader.readAsText(file);
-}
-
-csvFileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
-dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
-dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
-dropzone.addEventListener('drop', (e) => {
-  e.preventDefault();
-  dropzone.classList.remove('dragover');
-  if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+tabButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    tabButtons.forEach((b) => b.classList.toggle('active', b === btn));
+    Object.entries(tabPanels).forEach(([k, panel]) => {
+      panel.classList.toggle('hidden', k !== target);
+    });
+  });
 });
 
+// ===========================================================================
+// Shared Formatting & Download Utilities
+// ===========================================================================
 function esc(s) {
   return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
@@ -68,6 +48,48 @@ function downloadBlob(filename, content, mimeType) {
   a.remove();
   URL.revokeObjectURL(url);
 }
+
+// ===========================================================================
+// TAB 1: COHORT CSV STUDY AGENT
+// ===========================================================================
+let uploadedCsvText = '';
+let latestResult = null;
+
+const csvFileInput = document.getElementById('csvFileInput');
+const dropzone = document.getElementById('dropzone');
+const fileLabel = document.getElementById('fileLabel');
+const runUploadedBtn = document.getElementById('runUploadedBtn');
+const runSampleBtn = document.getElementById('runSampleBtn');
+const statusBanner = document.getElementById('statusBanner');
+const resultsRoot = document.getElementById('resultsRoot');
+
+function showStatus(msg, isError = false) {
+  statusBanner.textContent = msg;
+  statusBanner.classList.remove('hidden', 'error');
+  if (isError) statusBanner.classList.add('error');
+}
+function hideStatus() { statusBanner.classList.add('hidden'); }
+
+function handleFile(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    uploadedCsvText = String(reader.result || '');
+    fileLabel.textContent = `Loaded: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+    runUploadedBtn.disabled = false;
+    showStatus(`Ready to run Autonomous AI Agent on ${file.name}.`);
+  };
+  reader.readAsText(file);
+}
+
+csvFileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
+dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+dropzone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  dropzone.classList.remove('dragover');
+  if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+});
 
 function renderExplorer() {
   if (!latestResult) return;
@@ -195,22 +217,14 @@ function renderResults(data) {
       <tr><td>Pearson: Axial vs Sagittal (mm)</td><td>r = ${inf.corrAxialVsSagittal.r ?? '—'}</td><td>${fmtP(inf.corrAxialVsSagittal.pValue)}</td><td>${inf.corrAxialVsSagittal.significant ? 'Significant' : 'Not significant'}</td></tr>
     </tbody>`;
 
-  document.getElementById('findingsList').innerHTML = data.synthesis.executiveFindings
-    .map((b) => `<li>${esc(b)}</li>`)
-    .join('');
-  document.getElementById('discussionBox').innerHTML = data.synthesis.discussionParagraphs
-    .map((para) => `<p>${esc(para)}</p>`)
-    .join('');
+  document.getElementById('findingsList').innerHTML = data.synthesis.executiveFindings.map((b) => `<li>${esc(b)}</li>`).join('');
+  document.getElementById('discussionBox').innerHTML = data.synthesis.discussionParagraphs.map((para) => `<p>${esc(para)}</p>`).join('');
 
-  const exclReasons = Object.entries(elig.exclusionReasonCounts || {})
-    .map(([k, v]) => `${esc(k)} (${v})`)
-    .join(' · ');
+  const exclReasons = Object.entries(elig.exclusionReasonCounts || {}).map(([k, v]) => `${esc(k)} (${v})`).join(' · ');
   document.getElementById('consortSummary').innerHTML = `<strong>CONSORT Screening:</strong> Screened <strong>${elig.totalPatientsInput}</strong> candidate patients (${elig.totalRecordsInput} temporal bones) &rarr; Included <strong>${elig.includedPatientsCount}</strong> (${elig.includedRecordsCount} temporal bones), Excluded <strong>${elig.excludedPatientsCount}</strong>.${exclReasons ? `<br><span class="muted-sm">Exclusion breakdown: ${exclReasons}</span>` : ''}`;
 
   document.getElementById('qaGrid').innerHTML = data.qaChecks
-    .map(
-      (c) => `<div class="qa-item"><span class="badge badge-${c.severity.toLowerCase()}">${esc(c.severity)}</span><div><strong>${esc(c.name)}</strong><p>${esc(c.detail)}</p></div></div>`
-    )
+    .map((c) => `<div class="qa-item"><span class="badge badge-${c.severity.toLowerCase()}">${esc(c.severity)}</span><div><strong>${esc(c.name)}</strong><p>${esc(c.detail)}</p></div></div>`)
     .join('');
 
   renderExplorer();
@@ -255,5 +269,307 @@ document.getElementById('downloadTraceBtn').addEventListener('click', () => {
   downloadBlob('agent_execution_trace.json', JSON.stringify(copy, null, 2), 'application/json;charset=utf-8');
 });
 
-// Auto-run the calibrated sample cohort on first load so visitors immediately see live AI results
+// ===========================================================================
+// TAB 2: RAW CBCT SCAN AI ANALYZER
+// ===========================================================================
+const cbctPlanes = { axial: null, sagittal: null, coronal: null };
+let latestCbctReport = null;
+
+const runCbctAnalysisBtn = document.getElementById('runCbctAnalysisBtn');
+const clearCbctBtn = document.getElementById('clearCbctBtn');
+const cbctStatusBanner = document.getElementById('cbctStatusBanner');
+const cbctReportRoot = document.getElementById('cbctReportRoot');
+
+function showCbctStatus(msg, isError = false) {
+  cbctStatusBanner.textContent = msg;
+  cbctStatusBanner.classList.remove('hidden', 'error');
+  if (isError) cbctStatusBanner.classList.add('error');
+}
+function hideCbctStatus() { cbctStatusBanner.classList.add('hidden'); }
+
+function setPlaneSlice(planeName, sliceObj, labelText) {
+  cbctPlanes[planeName] = sliceObj;
+  const cap = planeName.charAt(0).toUpperCase() + planeName.slice(1);
+  const canvas = document.getElementById(`preview${cap}`);
+  const placeholder = document.getElementById(`placeholder${cap}`);
+  const info = document.getElementById(`info${cap}`);
+
+  window.CbctDicomTools.renderCbctCanvas(canvas, sliceObj, null);
+  canvas.classList.remove('hidden');
+  placeholder.classList.add('hidden');
+  info.textContent = labelText;
+
+  if (sliceObj.voxelSpacingMm) {
+    document.getElementById('cbctVoxelMm').value = sliceObj.voxelSpacingMm;
+  }
+  if (sliceObj.patientAge) document.getElementById('cbctAge').value = sliceObj.patientAge;
+  if (sliceObj.patientSex) document.getElementById('cbctSex').value = sliceObj.patientSex;
+
+  runCbctAnalysisBtn.disabled = !cbctPlanes.axial;
+}
+
+function wirePlaneUploader(planeName) {
+  const cap = planeName.charAt(0).toUpperCase() + planeName.slice(1);
+  const input = document.getElementById(`input${cap}`);
+  const drop = document.getElementById(`drop${cap}`);
+
+  const processFile = async (file) => {
+    if (!file) return;
+    showCbctStatus(`Decoding ${planeName} scan (${file.name})...`);
+    try {
+      const decoded = await window.CbctDicomTools.decodeCbctUploadFile(file);
+      const spacingNote = decoded.voxelSpacingMm ? ` · DICOM spacing ${decoded.voxelSpacingMm} mm/px` : '';
+      setPlaneSlice(
+        planeName,
+        decoded,
+        `${file.name} (${decoded.width}×${decoded.height}px${spacingNote})`
+      );
+      hideCbctStatus();
+    } catch (err) {
+      showCbctStatus(err.message || `Failed to read ${planeName} file.`, true);
+    }
+  };
+
+  input.addEventListener('change', (e) => processFile(e.target.files[0]));
+  drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('dragover'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('dragover'));
+  drop.addEventListener('drop', (e) => {
+    e.preventDefault();
+    drop.classList.remove('dragover');
+    if (e.dataTransfer.files.length) processFile(e.dataTransfer.files[0]);
+  });
+}
+
+['axial', 'sagittal', 'coronal'].forEach(wirePlaneUploader);
+
+function resetCbctScans() {
+  ['axial', 'sagittal', 'coronal'].forEach((p) => {
+    cbctPlanes[p] = null;
+    const cap = p.charAt(0).toUpperCase() + p.slice(1);
+    document.getElementById(`preview${cap}`).classList.add('hidden');
+    document.getElementById(`placeholder${cap}`).classList.remove('hidden');
+    document.getElementById(`input${cap}`).value = '';
+    document.getElementById(`info${cap}`).textContent =
+      p === 'axial' ? 'No axial slice loaded' : 'Optional slice';
+  });
+  runCbctAnalysisBtn.disabled = true;
+  cbctReportRoot.classList.add('hidden');
+  hideCbctStatus();
+}
+clearCbctBtn.addEventListener('click', resetCbctScans);
+
+async function loadSampleCbctCase(kind) {
+  showCbctStatus(`Loading sample ${kind} multiplanar CBCT slices...`);
+  try {
+    const res = await fetch(`/api/sample-cbct/${kind}`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Failed to load sample CBCT slices.');
+
+    document.getElementById('cbctPatientId').value = data.patient.patientId;
+    document.getElementById('cbctAge').value = data.patient.age;
+    document.getElementById('cbctSex').value = data.patient.sex;
+    document.getElementById('cbctSide').value = data.patient.side;
+    document.getElementById('cbctFov').value = data.patient.fovCm;
+    document.getElementById('cbctVoxelMm').value = data.patient.voxelSpacingMm;
+    document.getElementById('cbctDistortion').checked = false;
+    document.getElementById('cbctArtifacts').checked = false;
+
+    const symSet = new Set(data.patient.symptoms || []);
+    document.querySelectorAll('.cbct-symptom').forEach((chk) => {
+      chk.checked = symSet.has(chk.value);
+    });
+
+    setPlaneSlice('axial', data.planes.axial, `Sample ${kind} Axial CBCT (200×200px · 0.20 mm/px)`);
+    setPlaneSlice('sagittal', data.planes.sagittal, `Sample ${kind} Sagittal CBCT (200×200px · 0.20 mm/px)`);
+    setPlaneSlice('coronal', data.planes.coronal, `Sample ${kind} Coronal CBCT (200×200px · 0.20 mm/px)`);
+
+    await executeCbctAiAnalysis();
+  } catch (err) {
+    showCbctStatus(err.message || 'Could not load sample CBCT case.', true);
+  }
+}
+
+document.getElementById('loadSamplePosBtn').addEventListener('click', () => loadSampleCbctCase('positive'));
+document.getElementById('loadSampleNegBtn').addEventListener('click', () => loadSampleCbctCase('intact'));
+
+function renderCbctReport(report) {
+  latestCbctReport = report;
+  cbctReportRoot.classList.remove('hidden');
+
+  const diag = report.diagnosis;
+  const risk = report.clinicalAssessment;
+  const banner = document.getElementById('cbctVerdictBanner');
+  banner.className = `verdict-banner verdict-${risk.riskLevel.toLowerCase()}`;
+  banner.innerHTML = `
+    <h2>${esc(diag.status)}</h2>
+    <p><strong>${esc(risk.riskBadge)}</strong> &mdash; Patient ${esc(report.patient.patientId)} (${report.patient.age ?? '?'}y ${esc(report.patient.sex)}, ${esc(report.patient.side)} Temporal Bone)</p>
+  `;
+
+  const eligBadge = document.getElementById('cbctEligibilityBadge');
+  eligBadge.textContent = report.eligibility.eligible ? 'SECTION 7.1 ELIGIBLE' : 'SECTION 7.1 FLAGGED / EXCLUDED';
+  eligBadge.className = `pill ${report.eligibility.eligible ? 'pill-clinical' : 'pill-warn'}`;
+  document.getElementById('cbctReportMeta').textContent = `Analyzed ${new Date(report.generatedAt).toLocaleString()} · Voxel ${report.patient.voxelSpacingMm} mm/px`;
+
+  document.getElementById('cbctKpiGrid').innerHTML = [
+    ['FT Status', diag.present ? 'PRESENT' : 'ABSENT', `${diag.planesPositive}/${diag.planesProvided} uploaded planes positive`],
+    ['Mediolateral (Axial)', diag.mediolateralMm !== null ? `${diag.mediolateralMm.toFixed(2)} mm` : '—', 'Widest axial span (Akbulut A [5])'],
+    ['Superoinferior (Sagittal)', diag.superoinferiorMm !== null ? `${diag.superoinferiorMm.toFixed(2)} mm` : '—', 'Max sagittal height (Akbulut A [5])'],
+    ['Morphology & Confidence', diag.morphology, `AI Confidence: ${(diag.confidenceScore * 100).toFixed(0)}% (Deniz [3])`],
+  ]
+    .map(([l, v, sub]) => `<div class="kpi"><div class="label">${esc(l)}</div><div class="value">${esc(v)}</div><div class="sub">${esc(sub)}</div></div>`)
+    .join('');
+
+  // Render annotated multiplanar canvases
+  const grid = document.getElementById('annotatedPlanesGrid');
+  grid.innerHTML = '';
+  for (const planeKey of ['axial', 'sagittal', 'coronal']) {
+    const pRes = report.planes[planeKey];
+    const srcSlice = cbctPlanes[planeKey];
+    if (!pRes || !srcSlice) continue;
+
+    const card = document.createElement('div');
+    card.className = 'annotated-card';
+    const title = planeKey.charAt(0).toUpperCase() + planeKey.slice(1) + ' Reconstruction';
+    card.innerHTML = `
+      <h4>${esc(title)} — ${pRes.defectDetected ? 'Defect Detected' : 'Intact Cortex'}</h4>
+      <canvas></canvas>
+      <p>${esc(pRes.note)}</p>
+      <p><strong>Threshold:</strong> ${pRes.thresholdUsed} &bull; <strong>Span:</strong> ${pRes.widthMm.toFixed(2)} &times; ${pRes.heightMm.toFixed(2)} mm &bull; <strong>Area:</strong> ${pRes.areaMm2.toFixed(2)} mm&sup2;</p>
+    `;
+    grid.appendChild(card);
+    window.CbctDicomTools.renderCbctCanvas(card.querySelector('canvas'), srcSlice, pRes);
+  }
+
+  document.getElementById('cbctAlertsBox').innerHTML =
+    (report.eligibility.issues.length
+      ? `<div class="alert-callout"><strong>Protocol Screening Alert:</strong> ${esc(report.eligibility.issues.join(' '))}</div>`
+      : '') +
+    risk.surgicalAlerts.map((a) => `<div class="alert-callout">${esc(a)}</div>`).join('');
+
+  document.getElementById('cbctRecommendationsList').innerHTML = risk.recommendations
+    .map((r) => `<li>${esc(r)}</li>`)
+    .join('');
+
+  document.getElementById('cbctLitTable').innerHTML = `
+    <thead><tr><th>Reference Study</th><th>Published Axial / Sagittal</th><th>Patient Delta</th></tr></thead>
+    <tbody>
+      ${risk.literatureComparison
+        .map(
+          (b) => `<tr>
+            <td><strong>${esc(b.study)}</strong></td>
+            <td>${b.publishedAxialMm.toFixed(2)} / ${b.publishedSagittalMm.toFixed(2)} mm</td>
+            <td>${
+              b.patientDeltaAxialMm !== null
+                ? `${b.patientDeltaAxialMm >= 0 ? '+' : ''}${b.patientDeltaAxialMm.toFixed(2)} / ${b.patientDeltaSagittalMm >= 0 ? '+' : ''}${b.patientDeltaSagittalMm.toFixed(2)} mm`
+                : 'Intact (0 mm)'
+            }</td>
+          </tr>`
+        )
+        .join('')}
+    </tbody>`;
+
+  document.getElementById('cbctTraceBody').innerHTML = report.steps
+    .map(
+      (st) => `<tr>
+        <td>${st.step}</td>
+        <td><strong>${esc(st.stage)}</strong></td>
+        <td>${esc(st.thought)}</td>
+        <td>${esc(st.observation)}</td>
+        <td>${st.durationMs.toFixed(1)} ms</td>
+      </tr>`
+    )
+    .join('');
+}
+
+async function executeCbctAiAnalysis() {
+  if (!cbctPlanes.axial) {
+    showCbctStatus('Please upload an Axial CBCT slice first (or click Load Sample Positive CBCT).', true);
+    return;
+  }
+  runCbctAnalysisBtn.disabled = true;
+  showCbctStatus('Running 6-stage Multiplanar AI CBCT Analysis...');
+
+  const fovVal = document.getElementById('cbctFov').value;
+  const voxelMm = Number(document.getElementById('cbctVoxelMm').value || 0.2);
+  const useAuto = document.getElementById('cbctAutoThresh').checked;
+  const symptoms = Array.from(document.querySelectorAll('.cbct-symptom:checked')).map((el) => el.value);
+
+  const payload = {
+    patient: {
+      patientId: document.getElementById('cbctPatientId').value.trim() || 'FT-NEW',
+      age: Number(document.getElementById('cbctAge').value),
+      sex: document.getElementById('cbctSex').value,
+      side: document.getElementById('cbctSide').value,
+      fovCm: fovVal,
+      scanRegion: fovVal === '13x14.5' ? 'Full Skull' : 'Maxilla',
+      voxelSpacingMm: voxelMm,
+      boneThreshold: useAuto ? null : Number(document.getElementById('cbctThreshold').value),
+      hasDistortion: document.getElementById('cbctDistortion').checked,
+      hasArtifacts: document.getElementById('cbctArtifacts').checked,
+      symptoms,
+    },
+    planes: {
+      axial: {
+        width: cbctPlanes.axial.width,
+        height: cbctPlanes.axial.height,
+        pixels: cbctPlanes.axial.pixels,
+        voxelSpacingMm: cbctPlanes.axial.voxelSpacingMm || voxelMm,
+      },
+      sagittal: cbctPlanes.sagittal
+        ? {
+            width: cbctPlanes.sagittal.width,
+            height: cbctPlanes.sagittal.height,
+            pixels: cbctPlanes.sagittal.pixels,
+            voxelSpacingMm: cbctPlanes.sagittal.voxelSpacingMm || voxelMm,
+          }
+        : null,
+      coronal: cbctPlanes.coronal
+        ? {
+            width: cbctPlanes.coronal.width,
+            height: cbctPlanes.coronal.height,
+            pixels: cbctPlanes.coronal.pixels,
+            voxelSpacingMm: cbctPlanes.coronal.voxelSpacingMm || voxelMm,
+          }
+        : null,
+    },
+  };
+
+  try {
+    const res = await fetch('/api/analyze-cbct-scan', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'CBCT analysis failed.');
+    hideCbctStatus();
+    renderCbctReport(data);
+  } catch (err) {
+    showCbctStatus(err.message || 'Error analyzing CBCT scan.', true);
+  } finally {
+    runCbctAnalysisBtn.disabled = !cbctPlanes.axial;
+  }
+}
+
+runCbctAnalysisBtn.addEventListener('click', executeCbctAiAnalysis);
+
+document.getElementById('downloadCbctReportBtn').addEventListener('click', () => {
+  if (!latestCbctReport) return;
+  downloadBlob(
+    `CBCT_AI_REPORT_${latestCbctReport.patient.patientId}.md`,
+    latestCbctReport.exports.markdownReport,
+    'text/markdown;charset=utf-8'
+  );
+});
+document.getElementById('downloadCbctCrfBtn').addEventListener('click', () => {
+  if (!latestCbctReport) return;
+  downloadBlob(
+    `CRF_ROW_${latestCbctReport.patient.patientId}.csv`,
+    latestCbctReport.exports.crfCsv,
+    'text/csv;charset=utf-8'
+  );
+});
+document.getElementById('printCbctReportBtn').addEventListener('click', () => window.print());
+
+// Auto-run the calibrated sample cohort on Tab 1 load so the app immediately shows live AI results
 runAnalysis('/api/analyze-sample');
