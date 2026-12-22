@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foramen Tympanicum CBCT — Autonomous AI Research Workbench</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-meta">
+        <span class="eyebrow">Dept. of Oral Medicine &amp; Radiology • Rajarajeswari Dental College &amp; Hospital, Bengaluru</span>
+        <h1>Foramen Tympanicum (Foramen Huschke) CBCT Autonomous AI Agent</h1>
+        <p>Upload your Scanora 3D Case Record Form CSV—or launch with the calibrated 100-patient benchmark cohort—to run automated Section 7.1 eligibility screening, dual-examiner Cohen&rsquo;s Kappa reliability, SPSS-equivalent biostatistics, 4 scientific figures, QA auditing, and thesis report export.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-ghost" href="/api/templates/blank-crf" download>Download Blank CRF CSV</a>
+        <a class="btn btn-ghost" href="/api/templates/sample-dataset" download>Download Sample Input CSV</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card upload-card">
+      <div class="upload-grid">
+        <label class="dropzone" id="dropzone" for="csvFileInput">
+          <input type="file" id="csvFileInput" accept=".csv,text/csv" hidden />
+          <div class="drop-icon">&#8679;</div>
+          <div class="drop-title" id="fileLabel">Drop your Scanora 3D Case Record Form (.csv) here or click to browse</div>
+          <div class="drop-sub">Supports the 25-column protocol CRF format (200 temporal bones, dual-examiner T1/T2 readings, axial &amp; sagittal mm)</div>
+        </label>
+        <div class="run-controls">
+          <button id="runUploadedBtn" class="btn btn-primary" disabled>Run AI on Uploaded CSV</button>
+          <button id="runSampleBtn" class="btn btn-accent">Run AI on Sample 100-Patient Cohort</button>
+          <div id="statusBanner" class="status-banner hidden" role="alert"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="resultsRoot" class="hidden">
+      <section class="export-bar">
+        <div class="run-mode-wrap">
+          <span id="runModeBadge" class="pill"></span>
+          <span id="runTimestamp" class="muted-sm"></span>
+        </div>
+        <div class="export-buttons">
+          <button id="downloadReportBtn" class="btn btn-outline">Download Thesis Report (.md)</button>
+          <button id="downloadSpssBtn" class="btn btn-outline">Download SPSS v25 Dataset (.csv)</button>
+          <button id="downloadTraceBtn" class="btn btn-outline">Download Audit Trace (.json)</button>
+        </div>
+      </section>
+
+      <section class="kpi-grid" id="kpiGrid"></section>
+
+      <section class="card">
+        <h2>Autonomous Agent Execution Trace (7-Stage ReAct Pipeline)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Stage</th><th>Agent Reasoning</th><th>Observation</th><th>Time</th></tr></thead>
+            <tbody id="traceBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="charts-grid">
+        <div class="card chart-card" id="chart1"></div>
+        <div class="card chart-card" id="chart2"></div>
+        <div class="card chart-card" id="chart3"></div>
+        <div class="card chart-card" id="chart4"></div>
+      </section>
+
+      <section class="card">
+        <h2>Populated Study Results Tables (SPSS v25 Exact Equivalent, &alpha; = 0.05)</h2>
+        <div class="tables-grid">
+          <div>
+            <h3>Table 1. Prevalence &amp; Laterality</h3>
+            <div class="table-wrap"><table id="table1"></table></div>
+          </div>
+          <div>
+            <h3>Table 2. Gender &amp; Age Group Associations</h3>
+            <div class="table-wrap"><table id="table2"></table></div>
+          </div>
+        </div>
+        <div class="tables-grid" style="margin-top: 18px;">
+          <div>
+            <h3>Table 3. Dimensions (mm) by Gender &amp; Side</h3>
+            <div class="table-wrap"><table id="table3"></table></div>
+          </div>
+          <div>
+            <h3>Table 4. Dual-Examiner Reliability &amp; Correlations</h3>
+            <div class="table-wrap"><table id="table4"></table></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Clinical Synthesis &amp; Discussion</h2>
+        <ul id="findingsList" class="findings-list"></ul>
+        <div id="discussionBox" class="discussion-box"></div>
+      </section>
+
+      <section class="card">
+        <h2>Autonomous Quality Assurance (QA) &amp; CONSORT Screening Gate</h2>
+        <div id="consortSummary" class="consort-summary"></div>
+        <div id="qaGrid" class="qa-grid"></div>
+      </section>
+
+      <section class="card">
+        <h2>Interactive Temporal Bone Explorer</h2>
+        <div class="explorer-controls">
+          <input id="searchInput" type="text" placeholder="Search Patient ID (e.g. FT-001)..." />
+          <select id="ftSelect"><option value="all">All FT Status</option><option value="Present">FT Present Only</option><option value="Absent">FT Absent Only</option></select>
+          <select id="sexSelect"><option value="all">All Sex</option><option value="Male">Male</option><option value="Female">Female</option></select>
+          <select id="sideSelect"><option value="all">Both Sides</option><option value="Right">Right</option><option value="Left">Left</option></select>
+          <span id="explorerCount" class="muted-sm"></span>
+        </div>
+        <div class="scroll-table">
+          <table>
+            <thead><tr><th>Patient ID</th><th>Age</th><th>Age Group</th><th>Sex</th><th>Side</th><th>FT Status</th><th>Morphology</th><th>Axial (mm)</th><th>Sagittal (mm)</th></tr></thead>
+            <tbody id="explorerBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
