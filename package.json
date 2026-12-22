@@ -9,6 +9,6 @@
   },
   "scripts": {
     "start": "node server.js",
-    "check": "node --check server.js && node --check lib/ft_engine.js && node --check public/app.js"
+    "check": "node --check server.js && node --check lib/ft_engine.js && node --check lib/cbct_image_engine.js && node --check public/cbct_dicom.js && node --check public/app.js"
   }
 }
