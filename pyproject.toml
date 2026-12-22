@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "foramen-tympanicum-agent"
+version = "1.0.0"
+description = "Autonomous AI Research Agent for the Foramen Tympanicum (Foramen Huschke) CBCT Study in the South Indian Population"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+imaging = ["Pillow>=10.0.0"]
+
+[project.scripts]
+ft-agent = "ft_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,209 @@
+patient_id,age,sex,side,fov_cm,scan_region,image_quality,eac_clearly_visible,has_distortion,has_artifacts,obs1_t1_present,obs1_t2_present,obs2_t1_present,obs2_t2_present,sagittal_confirmed,coronal_confirmed,consensus_present,morphology,obs1_axial_mm,obs2_axial_mm,axial_mediolateral_mm,obs1_sagittal_mm,obs2_sagittal_mm,sagittal_superoinferior_mm,remarks
+FT-001,46,Male,Right,7.5x14.5,Maxilla,Good,True,False,False,1,1,1,1,True,True,1,Ovoid,1.88,2.02,1.95,2.2,2.21,2.21,SIMULATED_DEMO_RECORD
+FT-001,46,Male,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-002,65,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,0,1,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-002,65,Male,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-003,17,Male,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-003,17,Male,Left,7.5x14.5,Maxilla,Good,True,False,False,1,1,1,1,True,True,1,Ovoid,3.17,3.14,3.16,3.66,3.64,3.65,SIMULATED_DEMO_RECORD
+FT-004,32,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-004,32,Male,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-005,59,Male,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-005,59,Male,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-006,9,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-006,9,Male,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-007,43,Male,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-007,43,Male,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-008,53,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-008,53,Male,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-009,21,Male,Right,7.5x14.5,Maxilla,Good,True,False,False,1,1,1,1,True,True,1,Ovoid,1.71,1.71,1.71,1.72,1.57,1.65,SIMULATED_DEMO_RECORD
+FT-009,21,Male,Left,7.5x14.5,Maxilla,Good,True,False,False,1,1,1,1,True,True,1,Ovoid,2.27,2.44,2.35,2.56,2.63,2.59,SIMULATED_DEMO_RECORD
+FT-010,26,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-010,26,Male,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-011,56,Male,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-011,56,Male,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-012,16,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-012,16,Male,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-013,26,Male,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-013,26,Male,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-014,58,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-014,58,Male,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-015,11,Male,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-015,11,Male,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-016,50,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-016,50,Male,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-017,54,Male,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-017,54,Male,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,1,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-018,8,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-018,8,Male,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-019,30,Male,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-019,30,Male,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-020,72,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-020,72,Male,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-021,19,Male,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-021,19,Male,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-022,40,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-022,40,Male,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-023,51,Male,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-023,51,Male,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-024,8,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,1,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-024,8,Male,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-025,49,Male,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-025,49,Male,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-026,68,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-026,68,Male,Left,13x14.5,Full Skull,Good,True,False,False,1,1,1,1,True,True,1,Ovoid,1.85,1.94,1.9,1.71,1.88,1.79,SIMULATED_DEMO_RECORD
+FT-027,8,Male,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-027,8,Male,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-028,33,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-028,33,Male,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,1,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-029,70,Male,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-029,70,Male,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-030,14,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-030,14,Male,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-031,26,Male,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-031,26,Male,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-032,74,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-032,74,Male,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-033,22,Male,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-033,22,Male,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-034,30,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-034,30,Male,Left,13x14.5,Full Skull,Good,True,False,False,0,0,1,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-035,73,Male,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-035,73,Male,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-036,8,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-036,8,Male,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-037,45,Male,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-037,45,Male,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-038,56,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-038,56,Male,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-039,10,Male,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-039,10,Male,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-040,33,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-040,33,Male,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-041,67,Male,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-041,67,Male,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-042,15,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-042,15,Male,Left,13x14.5,Full Skull,Good,True,False,False,1,1,1,1,True,True,1,Ovoid,2.22,2.16,2.19,1.95,2.07,2.01,SIMULATED_DEMO_RECORD
+FT-043,49,Male,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-043,49,Male,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-044,54,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-044,54,Male,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-045,20,Male,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-045,20,Male,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-046,35,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-046,35,Male,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-047,66,Male,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-047,66,Male,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-048,9,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-048,9,Male,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-049,41,Male,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-049,41,Male,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-050,63,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,0,1,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-050,63,Male,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-051,12,Female,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-051,12,Female,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-052,40,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-052,40,Female,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-053,67,Female,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-053,67,Female,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-054,15,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-054,15,Female,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-055,36,Female,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-055,36,Female,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-056,61,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-056,61,Female,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-057,25,Female,Right,7.5x14.5,Maxilla,Good,True,False,False,0,1,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-057,25,Female,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-058,49,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-058,49,Female,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-059,72,Female,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-059,72,Female,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-060,19,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-060,19,Female,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-061,36,Female,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-061,36,Female,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-062,53,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-062,53,Female,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-063,8,Female,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-063,8,Female,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-064,44,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-064,44,Female,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-065,75,Female,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-065,75,Female,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-066,19,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-066,19,Female,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-067,47,Female,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-067,47,Female,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-068,67,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-068,67,Female,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-069,21,Female,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-069,21,Female,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-070,41,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-070,41,Female,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-071,65,Female,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-071,65,Female,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-072,13,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-072,13,Female,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-073,32,Female,Right,7.5x14.5,Maxilla,Good,True,False,False,1,1,1,1,True,True,1,Ovoid,1.9,2.03,1.96,2.35,2.29,2.32,SIMULATED_DEMO_RECORD
+FT-073,32,Female,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-074,74,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-074,74,Female,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-075,24,Female,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-075,24,Female,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-076,45,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-076,45,Female,Left,13x14.5,Full Skull,Good,True,False,False,0,0,1,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-077,59,Female,Right,7.5x14.5,Maxilla,Good,True,False,False,1,1,1,1,True,True,1,Ovoid,1.61,1.61,1.61,1.84,1.96,1.9,SIMULATED_DEMO_RECORD
+FT-077,59,Female,Left,7.5x14.5,Maxilla,Good,True,False,False,1,1,1,1,True,True,1,Round,2.21,2.07,2.14,2.31,2.46,2.38,SIMULATED_DEMO_RECORD
+FT-078,9,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-078,9,Female,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-079,40,Female,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-079,40,Female,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-080,54,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-080,54,Female,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-081,7,Female,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-081,7,Female,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-082,28,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-082,28,Female,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-083,68,Female,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-083,68,Female,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-084,25,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-084,25,Female,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-085,40,Female,Right,7.5x14.5,Maxilla,Good,True,False,False,1,1,1,1,True,True,1,Round,3.24,3.05,3.15,2.76,2.83,2.79,SIMULATED_DEMO_RECORD
+FT-085,40,Female,Left,7.5x14.5,Maxilla,Good,True,False,False,1,1,1,1,True,True,1,Ovoid,2.2,2.34,2.27,2.56,2.48,2.52,SIMULATED_DEMO_RECORD
+FT-086,53,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-086,53,Female,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-087,19,Female,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-087,19,Female,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-088,42,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,1,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-088,42,Female,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-089,66,Female,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-089,66,Female,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-090,10,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-090,10,Female,Left,13x14.5,Full Skull,Good,True,False,False,1,1,1,1,True,True,1,Round,2.38,2.37,2.38,2.63,2.61,2.62,SIMULATED_DEMO_RECORD
+FT-091,35,Female,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-091,35,Female,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-092,70,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-092,70,Female,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-093,23,Female,Right,7.5x14.5,Maxilla,Good,True,False,False,0,1,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-093,23,Female,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-094,40,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-094,40,Female,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-095,73,Female,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-095,73,Female,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-096,19,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-096,19,Female,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-097,44,Female,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-097,44,Female,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-098,71,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-098,71,Female,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-099,17,Female,Right,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-099,17,Female,Left,7.5x14.5,Maxilla,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-100,27,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-100,27,Female,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_DEMO_RECORD
+FT-EX01,5,Male,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_EXCLUDED: Age < 7 years
+FT-EX01,5,Male,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_EXCLUDED: Age < 7 years
+FT-EX02,79,Female,Right,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_EXCLUDED: Age > 75 years
+FT-EX02,79,Female,Left,13x14.5,Full Skull,Good,True,False,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_EXCLUDED: Age > 75 years
+FT-EX03,41,Male,Right,13x14.5,Full Skull,Poor,False,True,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_EXCLUDED: Motion distortion
+FT-EX03,41,Male,Left,13x14.5,Full Skull,Poor,False,True,False,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_EXCLUDED: Motion distortion
+FT-EX04,34,Female,Right,13x14.5,Full Skull,Poor,True,False,True,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_EXCLUDED: Metallic beam-hardening artifact
+FT-EX04,34,Female,Left,13x14.5,Full Skull,Poor,True,False,True,0,0,0,0,False,False,0,None,,,,,,,SIMULATED_EXCLUDED: Metallic beam-hardening artifact

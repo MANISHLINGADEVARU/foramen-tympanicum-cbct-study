@@ -1,0 +1,806 @@
+{
+  "study_metadata": {
+    "title": "Prevalence and Characteristics of Foramen Tympanicum (Foramen Huschke) in the South Indian Population Using Cone Beam Computed Tomography",
+    "department": "Department of Oral Medicine and Radiology",
+    "institution": "Rajarajeswari Dental College and Hospital",
+    "address": "#14 Ramohalli Cross, Mysore Road, Bengaluru, Karnataka, India",
+    "study_type": "Retrospective, Observational, In Vitro CBCT Study",
+    "ethical_clearance": "Obtained",
+    "statistical_software_target": "SPSS Windows Version 25 (Exact Equivalent)",
+    "alpha": 0.05
+  },
+  "cbct_armamentarium": {
+    "machine": "Scanora 3D (Soredex, Finland)",
+    "software": "ONDEMAND 3D and Scanora software",
+    "tube_current_ma": [
+      4.0,
+      10.0
+    ],
+    "tube_voltage_kvp": [
+      60.0,
+      90.0
+    ],
+    "allowed_fovs_cm": [
+      "7.5x14.5",
+      "13x14.5"
+    ]
+  },
+  "is_simulated_demo": true,
+  "generated_at_utc": "2026-12-22T12:21:27.874093+00:00",
+  "eligibility": {
+    "total_patients_input": 104,
+    "included_patients": 100,
+    "excluded_patients": 4,
+    "exclusion_reasons": {
+      "Age out of range (5 yrs; required 7-75)": 1,
+      "Age out of range (79 yrs; required 7-75)": 1,
+      "External auditory canal / ROI not clearly visible": 1,
+      "Image distortion present": 1,
+      "Suboptimal image quality (Poor)": 2,
+      "Radiographic artifacts present": 1
+    }
+  },
+  "reliability": {
+    "intra_observer_1": {
+      "n": 200,
+      "observed_agreement_pct": 98.0,
+      "expected_agreement_pct": 86.96,
+      "kappa": 0.8466,
+      "se": 0.0759,
+      "ci_95": [
+        0.6978,
+        0.9954
+      ],
+      "p_value": 0.0,
+      "interpretation": "Almost Perfect",
+      "confusion_matrix": {
+        "both_pos": 12,
+        "a_only": 0,
+        "b_only": 4,
+        "both_neg": 184
+      }
+    },
+    "intra_observer_2": {
+      "n": 200,
+      "observed_agreement_pct": 97.0,
+      "expected_agreement_pct": 86.11,
+      "kappa": 0.7841,
+      "se": 0.0868,
+      "ci_95": [
+        0.6139,
+        0.9542
+      ],
+      "p_value": 0.0,
+      "interpretation": "Substantial",
+      "confusion_matrix": {
+        "both_pos": 12,
+        "a_only": 5,
+        "b_only": 1,
+        "both_neg": 182
+      }
+    },
+    "inter_observer_t1": {
+      "n": 200,
+      "observed_agreement_pct": 97.5,
+      "expected_agreement_pct": 86.52,
+      "kappa": 0.8145,
+      "se": 0.0819,
+      "ci_95": [
+        0.654,
+        0.9751
+      ],
+      "p_value": 0.0,
+      "interpretation": "Almost Perfect",
+      "confusion_matrix": {
+        "both_pos": 12,
+        "a_only": 0,
+        "b_only": 5,
+        "both_neg": 183
+      }
+    },
+    "inter_observer_t2": {
+      "n": 200,
+      "observed_agreement_pct": 97.5,
+      "expected_agreement_pct": 86.54,
+      "kappa": 0.8143,
+      "se": 0.082,
+      "ci_95": [
+        0.6535,
+        0.975
+      ],
+      "p_value": 0.0,
+      "interpretation": "Almost Perfect",
+      "confusion_matrix": {
+        "both_pos": 12,
+        "a_only": 4,
+        "b_only": 1,
+        "both_neg": 183
+      }
+    },
+    "continuous_morphometry": {
+      "axial_paired_n": 12,
+      "axial_icc_2_1": 0.9739,
+      "axial_mae_mm": 0.092,
+      "sagittal_paired_n": 12,
+      "sagittal_icc_2_1": 0.9824,
+      "sagittal_mae_mm": 0.087
+    }
+  },
+  "statistics": {
+    "sample": {
+      "n_patients": 100,
+      "n_temporal_bones": 200,
+      "n_males": 50,
+      "n_females": 50,
+      "age_overall": {
+        "n": 100,
+        "mean": 39.07,
+        "sd": 21.064,
+        "median": 40.0,
+        "iqr": 36.25,
+        "min": 7.0,
+        "max": 75.0
+      },
+      "age_ft_present": {
+        "n": 9,
+        "mean": 34.222,
+        "sd": 20.493,
+        "median": 32.0,
+        "iqr": 29.0,
+        "min": 10.0,
+        "max": 68.0
+      },
+      "age_ft_absent": {
+        "n": 91,
+        "mean": 39.549,
+        "sd": 21.169,
+        "median": 40.0,
+        "iqr": 35.5,
+        "min": 7.0,
+        "max": 75.0
+      }
+    },
+    "prevalence": {
+      "patients_with_ft": 9,
+      "patients_without_ft": 91,
+      "patient_prevalence_pct": 9.0,
+      "bones_with_ft": 12,
+      "bone_prevalence_pct": 6.0,
+      "unilateral_right": 2,
+      "unilateral_right_pct": 2.0,
+      "unilateral_left": 4,
+      "unilateral_left_pct": 4.0,
+      "bilateral": 3,
+      "bilateral_pct": 3.0,
+      "right_bones_ft": 5,
+      "right_bones_pct": 5.0,
+      "left_bones_ft": 7,
+      "left_bones_pct": 7.0,
+      "male_ft": 5,
+      "male_prevalence_pct": 10.0,
+      "female_ft": 4,
+      "female_prevalence_pct": 8.0,
+      "by_age_group": [
+        {
+          "age_group": "Young",
+          "total": 33,
+          "ft_present": 4,
+          "ft_absent": 29,
+          "prevalence_pct": 12.12
+        },
+        {
+          "age_group": "Middle-Aged",
+          "total": 34,
+          "ft_present": 3,
+          "ft_absent": 31,
+          "prevalence_pct": 8.82
+        },
+        {
+          "age_group": "Older Adults",
+          "total": 33,
+          "ft_present": 2,
+          "ft_absent": 31,
+          "prevalence_pct": 6.06
+        }
+      ]
+    },
+    "morphology": {
+      "Ovoid": 9,
+      "Round": 3
+    },
+    "dimensions": {
+      "axial_overall": {
+        "n": 12,
+        "mean": 2.231,
+        "sd": 0.493,
+        "median": 2.165,
+        "iqr": 0.42,
+        "min": 1.61,
+        "max": 3.16
+      },
+      "sagittal_overall": {
+        "n": 12,
+        "mean": 2.369,
+        "sd": 0.538,
+        "median": 2.35,
+        "iqr": 0.615,
+        "min": 1.65,
+        "max": 3.65
+      },
+      "axial_male": {
+        "n": 6,
+        "mean": 2.21,
+        "sd": 0.517,
+        "median": 2.07,
+        "iqr": 0.398,
+        "min": 1.71,
+        "max": 3.16
+      },
+      "axial_female": {
+        "n": 6,
+        "mean": 2.252,
+        "sd": 0.516,
+        "median": 2.205,
+        "iqr": 0.348,
+        "min": 1.61,
+        "max": 3.15
+      },
+      "sagittal_male": {
+        "n": 6,
+        "mean": 2.317,
+        "sd": 0.732,
+        "median": 2.11,
+        "iqr": 0.65,
+        "min": 1.65,
+        "max": 3.65
+      },
+      "sagittal_female": {
+        "n": 6,
+        "mean": 2.422,
+        "sd": 0.306,
+        "median": 2.45,
+        "iqr": 0.26,
+        "min": 1.9,
+        "max": 2.79
+      },
+      "axial_right": {
+        "n": 5,
+        "mean": 2.076,
+        "sd": 0.619,
+        "median": 1.95,
+        "iqr": 0.25,
+        "min": 1.61,
+        "max": 3.15
+      },
+      "axial_left": {
+        "n": 7,
+        "mean": 2.341,
+        "sd": 0.395,
+        "median": 2.27,
+        "iqr": 0.2,
+        "min": 1.9,
+        "max": 3.16
+      },
+      "sagittal_right": {
+        "n": 5,
+        "mean": 2.174,
+        "sd": 0.434,
+        "median": 2.21,
+        "iqr": 0.42,
+        "min": 1.65,
+        "max": 2.79
+      },
+      "sagittal_left": {
+        "n": 7,
+        "mean": 2.509,
+        "sd": 0.592,
+        "median": 2.52,
+        "iqr": 0.41,
+        "min": 1.79,
+        "max": 3.65
+      }
+    },
+    "inferential": {
+      "gender_vs_ft_chi2": {
+        "chi2": 0.1221,
+        "df": 1,
+        "p_value": 0.726768,
+        "fisher_exact_p": 1.0,
+        "pct_expected_lt_5": 50.0,
+        "recommended_p_value": 1.0,
+        "recommended_test": "Fisher's Exact Test (>20% expected cells < 5)",
+        "significant": false
+      },
+      "gender_vs_ft_ttest": {
+        "n1": 50,
+        "n2": 50,
+        "mean1": 0.1,
+        "sd1": 0.303,
+        "mean2": 0.08,
+        "sd2": 0.274,
+        "mean_diff": 0.02,
+        "t_stat": 0.3461,
+        "df": 98,
+        "p_value": 0.729989,
+        "welch_p_value": 0.729996,
+        "mann_whitney_p": 0.733312,
+        "significant": false
+      },
+      "age_group_vs_ft_chi2": {
+        "chi2": 0.742,
+        "df": 2,
+        "p_value": 0.690058,
+        "fisher_exact_p": null,
+        "pct_expected_lt_5": 50.0,
+        "recommended_p_value": 0.690058,
+        "recommended_test": "Pearson Chi-Square",
+        "significant": false
+      },
+      "age_group_vs_gender_chi2": {
+        "chi2": 0.0606,
+        "df": 2,
+        "p_value": 0.970152,
+        "fisher_exact_p": null,
+        "pct_expected_lt_5": 0.0,
+        "recommended_p_value": 0.970152,
+        "recommended_test": "Pearson Chi-Square",
+        "significant": false
+      },
+      "side_vs_ft_chi2": {
+        "chi2": 0.3546,
+        "df": 1,
+        "p_value": 0.551515,
+        "fisher_exact_p": 0.767344,
+        "pct_expected_lt_5": 0.0,
+        "recommended_p_value": 0.551515,
+        "recommended_test": "Pearson Chi-Square",
+        "significant": false
+      },
+      "age_ft_present_vs_absent_ttest": {
+        "n1": 9,
+        "n2": 91,
+        "mean1": 34.222,
+        "sd1": 20.493,
+        "mean2": 39.549,
+        "sd2": 21.169,
+        "mean_diff": -5.327,
+        "t_stat": -0.722,
+        "df": 98,
+        "p_value": 0.471996,
+        "welch_p_value": 0.475713,
+        "mann_whitney_p": 0.488449,
+        "significant": false
+      },
+      "axial_by_gender_ttest": {
+        "n1": 6,
+        "n2": 6,
+        "mean1": 2.21,
+        "sd1": 0.517,
+        "mean2": 2.252,
+        "sd2": 0.516,
+        "mean_diff": -0.042,
+        "t_stat": -0.1397,
+        "df": 10,
+        "p_value": 0.891682,
+        "welch_p_value": 0.891682,
+        "mann_whitney_p": 0.810181,
+        "significant": false
+      },
+      "sagittal_by_gender_ttest": {
+        "n1": 6,
+        "n2": 6,
+        "mean1": 2.317,
+        "sd1": 0.732,
+        "mean2": 2.422,
+        "sd2": 0.306,
+        "mean_diff": -0.105,
+        "t_stat": -0.3241,
+        "df": 10,
+        "p_value": 0.752533,
+        "welch_p_value": 0.755742,
+        "mann_whitney_p": 0.378478,
+        "significant": false
+      },
+      "axial_by_side_ttest": {
+        "n1": 5,
+        "n2": 7,
+        "mean1": 2.076,
+        "sd1": 0.619,
+        "mean2": 2.341,
+        "sd2": 0.395,
+        "mean_diff": -0.265,
+        "t_stat": -0.9123,
+        "df": 10,
+        "p_value": 0.383086,
+        "welch_p_value": 0.429648,
+        "mann_whitney_p": 0.143852,
+        "significant": false
+      },
+      "sagittal_by_side_ttest": {
+        "n1": 5,
+        "n2": 7,
+        "mean1": 2.174,
+        "sd1": 0.434,
+        "mean2": 2.509,
+        "sd2": 0.592,
+        "mean_diff": -0.335,
+        "t_stat": -1.0693,
+        "df": 10,
+        "p_value": 0.310051,
+        "welch_p_value": 0.284953,
+        "mann_whitney_p": 0.329859,
+        "significant": false
+      },
+      "corr_age_vs_axial": {
+        "n": 12,
+        "r": -0.3746,
+        "p_value": 0.230248,
+        "spearman_rho": -0.5589,
+        "spearman_p": 0.058896,
+        "significant": false
+      },
+      "corr_age_vs_sagittal": {
+        "n": 12,
+        "r": -0.3828,
+        "p_value": 0.219372,
+        "spearman_rho": -0.3902,
+        "spearman_p": 0.209895,
+        "significant": false
+      },
+      "corr_sex_vs_axial": {
+        "n": 12,
+        "r": 0.0441,
+        "p_value": 0.891682,
+        "spearman_rho": 0.0966,
+        "spearman_p": 0.765299,
+        "significant": false
+      },
+      "corr_sex_vs_sagittal": {
+        "n": 12,
+        "r": 0.102,
+        "p_value": 0.752533,
+        "spearman_rho": 0.2897,
+        "spearman_p": 0.361086,
+        "significant": false
+      },
+      "corr_axial_vs_sagittal": {
+        "n": 12,
+        "r": 0.883,
+        "p_value": 0.000142,
+        "spearman_rho": 0.9371,
+        "spearman_p": 7e-06,
+        "significant": true
+      }
+    },
+    "clinical_risk": {
+      "arthroscopy_threshold_mm": 3.0,
+      "high_risk_bones_count": 2,
+      "high_risk_patients_count": 2,
+      "high_risk_pct_of_ft_bones": 16.67
+    },
+    "literature_benchmark": {
+      "observed_patient_prevalence_pct": 9.0,
+      "literature_min_pct": 3.4,
+      "literature_max_pct": 22.7,
+      "literature_mean_pct": 13.52,
+      "within_published_range": true,
+      "benchmarks": [
+        {
+          "ref_id": 4,
+          "label": "Tozoglu et al. (2012)",
+          "population": "Turkey (FPD-CBCT)",
+          "patients": 207,
+          "prevalence_pct": 17.9,
+          "mean_axial_mm": 5.0,
+          "mean_sagittal_mm": 2.0
+        },
+        {
+          "ref_id": 2,
+          "label": "Akbulut N et al. (2014)",
+          "population": "Turkey (Orthodontic sample)",
+          "patients": 185,
+          "prevalence_pct": 22.7,
+          "mean_axial_mm": null,
+          "mean_sagittal_mm": null
+        },
+        {
+          "ref_id": 6,
+          "label": "Sohilipour et al. (2016)",
+          "population": "Iran (Isfahan, 6-78 yrs)",
+          "patients": 159,
+          "prevalence_pct": 6.9,
+          "mean_axial_mm": null,
+          "mean_sagittal_mm": null
+        },
+        {
+          "ref_id": 3,
+          "label": "Deniz et al. (2017)",
+          "population": "Turkey (GALILEOS CBCT)",
+          "patients": 200,
+          "prevalence_pct": 11.5,
+          "mean_axial_mm": 1.13,
+          "mean_sagittal_mm": 1.44
+        },
+        {
+          "ref_id": 5,
+          "label": "Akbulut A et al. (2020)",
+          "population": "Turkey (Random sample)",
+          "patients": 300,
+          "prevalence_pct": 18.7,
+          "mean_axial_mm": 2.19,
+          "mean_sagittal_mm": 2.37
+        },
+        {
+          "ref_id": 1,
+          "label": "Hasani et al. (2022)",
+          "population": "Iran (TMD Cases vs Controls)",
+          "patients": 374,
+          "prevalence_pct": 3.4,
+          "mean_axial_mm": null,
+          "mean_sagittal_mm": null
+        }
+      ]
+    },
+    "scatter_points": [
+      {
+        "patient_id": "FT-001",
+        "age": 46,
+        "sex": "Male",
+        "side": "Right",
+        "axial_mm": 1.95,
+        "sagittal_mm": 2.21
+      },
+      {
+        "patient_id": "FT-003",
+        "age": 17,
+        "sex": "Male",
+        "side": "Left",
+        "axial_mm": 3.16,
+        "sagittal_mm": 3.65
+      },
+      {
+        "patient_id": "FT-009",
+        "age": 21,
+        "sex": "Male",
+        "side": "Left",
+        "axial_mm": 2.35,
+        "sagittal_mm": 2.59
+      },
+      {
+        "patient_id": "FT-009",
+        "age": 21,
+        "sex": "Male",
+        "side": "Right",
+        "axial_mm": 1.71,
+        "sagittal_mm": 1.65
+      },
+      {
+        "patient_id": "FT-026",
+        "age": 68,
+        "sex": "Male",
+        "side": "Left",
+        "axial_mm": 1.9,
+        "sagittal_mm": 1.79
+      },
+      {
+        "patient_id": "FT-042",
+        "age": 15,
+        "sex": "Male",
+        "side": "Left",
+        "axial_mm": 2.19,
+        "sagittal_mm": 2.01
+      },
+      {
+        "patient_id": "FT-073",
+        "age": 32,
+        "sex": "Female",
+        "side": "Right",
+        "axial_mm": 1.96,
+        "sagittal_mm": 2.32
+      },
+      {
+        "patient_id": "FT-077",
+        "age": 59,
+        "sex": "Female",
+        "side": "Left",
+        "axial_mm": 2.14,
+        "sagittal_mm": 2.38
+      },
+      {
+        "patient_id": "FT-077",
+        "age": 59,
+        "sex": "Female",
+        "side": "Right",
+        "axial_mm": 1.61,
+        "sagittal_mm": 1.9
+      },
+      {
+        "patient_id": "FT-085",
+        "age": 40,
+        "sex": "Female",
+        "side": "Left",
+        "axial_mm": 2.27,
+        "sagittal_mm": 2.52
+      },
+      {
+        "patient_id": "FT-085",
+        "age": 40,
+        "sex": "Female",
+        "side": "Right",
+        "axial_mm": 3.15,
+        "sagittal_mm": 2.79
+      },
+      {
+        "patient_id": "FT-090",
+        "age": 10,
+        "sex": "Female",
+        "side": "Left",
+        "axial_mm": 2.38,
+        "sagittal_mm": 2.62
+      }
+    ]
+  },
+  "qa_checks": [
+    {
+      "check_name": "Sample Size Target",
+      "passed": true,
+      "severity": "PASS",
+      "detail": "Exact protocol target achieved: 100 patients (200 temporal bones)."
+    },
+    {
+      "check_name": "Gender Balance (50M / 50F)",
+      "passed": true,
+      "severity": "PASS",
+      "detail": "Balanced cohort confirmed (50 males, 50 females)."
+    },
+    {
+      "check_name": "Multiplanar Confirmation (Axial + Sagittal + Coronal)",
+      "passed": true,
+      "severity": "PASS",
+      "detail": "All 12 positive FT defects confirmed on sagittal and coronal planes."
+    },
+    {
+      "check_name": "Morphometry Completeness (>0.01 mm Criterion)",
+      "passed": true,
+      "severity": "PASS",
+      "detail": "100% of 12 positive temporal bones have valid axial & sagittal measurements >0.01 mm."
+    },
+    {
+      "check_name": "Examiner Reliability (Cohen's Kappa >= 0.61)",
+      "passed": true,
+      "severity": "PASS",
+      "detail": "All kappa values meet substantial/almost-perfect agreement (lowest: Intra-Observer 2 = 0.7841)."
+    },
+    {
+      "check_name": "Chi-Square Assumption Verification",
+      "passed": true,
+      "severity": "PASS",
+      "detail": "Gender vs FT table uses Fisher's Exact Test (>20% expected cells < 5) (expected cells <5: 50.0%)."
+    },
+    {
+      "check_name": "Literature Plausibility Range",
+      "passed": true,
+      "severity": "PASS",
+      "detail": "Observed prevalence (9.0%) falls within published CBCT range (3.4%\u201322.7%)."
+    },
+    {
+      "check_name": "Eligibility Screening Audit",
+      "passed": true,
+      "severity": "PASS",
+      "detail": "Screened 104 candidate patients: included 100, excluded 4."
+    }
+  ],
+  "synthesis": {
+    "engine": "Offline Clinical-Statistical Reasoning Engine",
+    "demo_notice": "NOTE: These figures were generated from the protocol-calibrated SIMULATED benchmark cohort to verify the autonomous pipeline end-to-end. Replace with your real Rajarajeswari Dental College Scanora 3D CBCT dataset using `--input <your_data.csv>` for final thesis submission.",
+    "executive_findings": [
+      "Overall Foramen Tympanicum (Foramen Huschke) prevalence was 9.0% of patients (9/100) and 6.0% of temporal bones (12/200).",
+      "Laterality distribution comprised 2 unilateral right (2.0%), 4 unilateral left (4.0%), and 3 bilateral (3.0%) cases; right vs left bone prevalence (5.0% vs 7.0%) was not statistically significant (p = 0.5515).",
+      "Gender prevalence was 8.0% in females (4/50) versus 10.0% in males (5/50), which was not statistically significant (Fisher's Exact Test (>20% expected cells < 5), p = 1.0000).",
+      "Mean axial mediolateral diameter was 2.23 \u00b1 0.49 mm and mean sagittal superoinferior diameter was 2.37 \u00b1 0.54 mm.",
+      "Dual-examiner reliability achieved almost perfect inter-observer agreement (T1 kappa = 0.8145, T2 kappa = 0.8143)."
+    ],
+    "discussion_paragraphs": [
+      "In the evaluated South Indian CBCT cohort, Foramen Tympanicum was present in 9.0% of patients and 6.0% of temporal bones. This places the cohort squarely within the published international CBCT prevalence range of 3.4% (Hasani et al., 2022 [1]) to 22.7% (Akbulut N et al., 2014 [2]), and closely comparable to Deniz et al. (11.5% [3]), Tozoglu et al. (17.9% [4]), and Akbulut A et al. (18.7% [5]).",
+      "Morphometrically, defects were predominantly ovoid in the anteroinferior external auditory canal, consistent with Deniz et al. [3], with mean mediolateral (axial) width of 2.23 \u00b1 0.49 mm and superoinferior (sagittal) height of 2.37 \u00b1 0.54 mm. Pearson correlation between patient age and axial mediolateral diameter showed a negative relationship (r = -0.375, p = 0.2302; Spearman rho = -0.559), aligning with Sohilipour et al. [6] and Akbulut A et al. [5].",
+      "Clinically, 2 of 12 affected temporal bones (16.67%) across 2 patients exhibited at least one dimension >= 3.0 mm. Because TMJ arthroscopes < 3 mm can traverse a persistent Foramen Tympanicum and injure the tympanic membrane, incus, or tympanic segment of the facial nerve [1], routine pre-operative multiplanar CBCT screening is strongly recommended prior to TMJ arthroscopy and otologic interventions."
+    ],
+    "clinical_recommendations": [
+      "Screen the anteroinferior EAC on axial CBCT slices and confirm every suspected dehiscence in sagittal and coronal planes before TMJ arthroscopy or middle-ear surgery.",
+      "Flag patients with defects >= 3.0 mm (or any patent dehiscence in symptomatic TMD/otologic patients) in the radiology report to prevent iatrogenic instrument entry.",
+      "Include Foramen Tympanicum in the differential diagnosis of unexplained otalgia, clicking, tinnitus, TMJ soft-tissue herniation into the EAC, or salivary otorrhea during mastication."
+    ],
+    "qa_summary": "8/8 automated QA checks passed."
+  },
+  "agent_steps": [
+    {
+      "step_number": 1,
+      "stage": "Data Ingestion",
+      "thought": "Acquire temporal bone CBCT observations matching Scanora 3D / ONDEMAND 3D Case Record Form schema.",
+      "action": "generate_simulated_cohort(seed=42, include_ineligible_cases=True)",
+      "observation": "Generated 208 simulated temporal bone records (104 candidate patients).",
+      "status": "completed",
+      "duration_ms": 8.3,
+      "metrics": {
+        "raw_records": 208,
+        "is_demo": true
+      }
+    },
+    {
+      "step_number": 2,
+      "stage": "Eligibility Screening (Section 7.1)",
+      "thought": "Apply inclusion (age 7-75, good quality, clear EAC, Maxilla/Full Skull) and exclusion (artifacts, distortion) rules.",
+      "action": "screen_eligibility(raw_records)",
+      "observation": "Included 100 patients (200 temporal bones); excluded 4 patients.",
+      "status": "completed",
+      "duration_ms": 0.53,
+      "metrics": {
+        "included_patients": 100,
+        "excluded_patients": 4
+      }
+    },
+    {
+      "step_number": 3,
+      "stage": "Dual-Examiner Reliability (Cohen's Kappa & ICC)",
+      "thought": "Quantify intra-observer (T1 vs T2) and inter-observer (Examiner 1 vs 2) consistency to rule out bias.",
+      "action": "evaluate_reliability(included_records)",
+      "observation": "Intra-Obs1 kappa=0.8466, Intra-Obs2 kappa=0.7841, Inter-T1 kappa=0.8145 (Almost Perfect).",
+      "status": "completed",
+      "duration_ms": 0.39,
+      "metrics": {
+        "inter_t1_kappa": 0.8145,
+        "axial_icc": 0.9739
+      }
+    },
+    {
+      "step_number": 4,
+      "stage": "Biostatistical Analysis (SPSS v25 Equivalent)",
+      "thought": "Compute descriptive summaries, Chi-square/Fisher exact tests, Independent t-tests, Pearson/Spearman correlations, and literature benchmarks.",
+      "action": "run_full_statistics(included_records)",
+      "observation": "Patient prevalence=9.0% (9/100); Bone prevalence=6.0%; Axial=2.231 mm, Sagittal=2.369 mm.",
+      "status": "completed",
+      "duration_ms": 2.26,
+      "metrics": {
+        "patient_prevalence_pct": 9.0,
+        "gender_p": 1.0
+      }
+    },
+    {
+      "step_number": 5,
+      "stage": "Scientific Figure Generation",
+      "thought": "Render crisp vector SVG charts for prevalence, axial/sagittal morphometry, age correlation, and literature benchmarking.",
+      "action": "generate_all_figures(stats, 'outputs/figures')",
+      "observation": "Generated 4 publication-grade SVG figures in 'outputs/figures'.",
+      "status": "completed",
+      "duration_ms": 1.43,
+      "metrics": {
+        "figures_count": 4
+      }
+    },
+    {
+      "step_number": 6,
+      "stage": "Quality Assurance & Self-Critique Gate",
+      "thought": "Autonomously audit sample balance, multiplanar confirmation, kappa thresholds, statistical assumptions, and literature plausibility.",
+      "action": "run_qa_verification(eligibility, included_records, reliability, stats)",
+      "observation": "QA gate finished: 8/8 checks passed.",
+      "status": "completed",
+      "duration_ms": 0.06,
+      "metrics": {
+        "qa_passed": 8,
+        "qa_total": 8
+      }
+    },
+    {
+      "step_number": 7,
+      "stage": "Report & Dashboard Synthesis",
+      "thought": "Compile final thesis Markdown report, interactive HTML dashboard, SPSS-ready numeric CSV, and JSON audit trace.",
+      "action": "write_markdown_report + write_interactive_dashboard_html + export_spss_ready_csv + write_execution_trace_json",
+      "observation": "All deliverables written to 'outputs'.",
+      "status": "completed",
+      "duration_ms": 6.56,
+      "metrics": {
+        "output_dir": "outputs"
+      }
+    }
+  ]
+}

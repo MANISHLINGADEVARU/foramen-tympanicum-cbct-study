@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" role="img" aria-label="Prevalence of Foramen Tympanicum">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .title { font-size: 15px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-size: 11px; fill: #475569; }
+    .axis-label { font-size: 11px; font-weight: 600; fill: #334155; }
+    .tick { font-size: 10px; fill: #64748b; }
+    .val { font-size: 10.5px; font-weight: 600; fill: #1e293b; }
+  </style>
+  <rect x="0" y="0" width="760" height="360" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="58" y="28" class="title">Figure 1. Prevalence of Foramen Tympanicum Across Cohorts (%)</text>
+  <text x="58" y="45" class="subtitle">N = 100 patients (200 temporal bones) | Unilateral R: 2, Unilateral L: 4, Bilateral: 3</text>
+  <line x1="58" y1="298.0" x2="736" y2="298.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="50" y="301.5" text-anchor="end" class="tick">0%</text>
+  <line x1="58" y1="250.8" x2="736" y2="250.8" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="50" y="254.3" text-anchor="end" class="tick">6%</text>
+  <line x1="58" y1="203.6" x2="736" y2="203.6" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="50" y="207.1" text-anchor="end" class="tick">12%</text>
+  <line x1="58" y1="156.4" x2="736" y2="156.4" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="50" y="159.9" text-anchor="end" class="tick">18%</text>
+  <line x1="58" y1="109.2" x2="736" y2="109.2" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="50" y="112.7" text-anchor="end" class="tick">24%</text>
+  <line x1="58" y1="62.0" x2="736" y2="62.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="50" y="65.5" text-anchor="end" class="tick">30%</text>
+  <line x1="58" y1="62" x2="58" y2="298" stroke="#94a3b8"/>
+  <line x1="58" y1="298" x2="736" y2="298" stroke="#94a3b8"/>
+  <rect x="72.7" y="227.2" width="46.0" height="70.8" rx="4" fill="#2563eb" opacity="0.9"/>
+  <text x="95.7" y="221.2" text-anchor="middle" class="val">9.0%</text>
+  <text x="95.7" y="314.0" text-anchor="middle" class="tick">Overall</text>
+  <text x="95.7" y="326.0" text-anchor="middle" class="tick">Patients</text>
+  <rect x="148.0" y="250.8" width="46.0" height="47.2" rx="4" fill="#3b82f6" opacity="0.9"/>
+  <text x="171.0" y="244.8" text-anchor="middle" class="val">6.0%</text>
+  <text x="171.0" y="314.0" text-anchor="middle" class="tick">Temporal</text>
+  <text x="171.0" y="326.0" text-anchor="middle" class="tick">Bones</text>
+  <rect x="223.3" y="219.3" width="46.0" height="78.7" rx="4" fill="#0284c7" opacity="0.9"/>
+  <text x="246.3" y="213.3" text-anchor="middle" class="val">10.0%</text>
+  <text x="246.3" y="314.0" text-anchor="middle" class="tick">Male</text>
+  <rect x="298.7" y="235.1" width="46.0" height="62.9" rx="4" fill="#db2777" opacity="0.9"/>
+  <text x="321.7" y="229.1" text-anchor="middle" class="val">8.0%</text>
+  <text x="321.7" y="314.0" text-anchor="middle" class="tick">Female</text>
+  <rect x="374.0" y="258.7" width="46.0" height="39.3" rx="4" fill="#0d9488" opacity="0.9"/>
+  <text x="397.0" y="252.7" text-anchor="middle" class="val">5.0%</text>
+  <text x="397.0" y="314.0" text-anchor="middle" class="tick">Right</text>
+  <text x="397.0" y="326.0" text-anchor="middle" class="tick">Bones</text>
+  <rect x="449.3" y="242.9" width="46.0" height="55.1" rx="4" fill="#14b8a6" opacity="0.9"/>
+  <text x="472.3" y="236.9" text-anchor="middle" class="val">7.0%</text>
+  <text x="472.3" y="314.0" text-anchor="middle" class="tick">Left</text>
+  <text x="472.3" y="326.0" text-anchor="middle" class="tick">Bones</text>
+  <rect x="524.7" y="202.7" width="46.0" height="95.3" rx="4" fill="#7c3aed" opacity="0.9"/>
+  <text x="547.7" y="196.7" text-anchor="middle" class="val">12.1%</text>
+  <text x="547.7" y="314.0" text-anchor="middle" class="tick">Young</text>
+  <rect x="600.0" y="228.6" width="46.0" height="69.4" rx="4" fill="#7c3aed" opacity="0.9"/>
+  <text x="623.0" y="222.6" text-anchor="middle" class="val">8.8%</text>
+  <text x="623.0" y="314.0" text-anchor="middle" class="tick">Middle-Aged</text>
+  <rect x="675.3" y="250.3" width="46.0" height="47.7" rx="4" fill="#7c3aed" opacity="0.9"/>
+  <text x="698.3" y="244.3" text-anchor="middle" class="val">6.1%</text>
+  <text x="698.3" y="314.0" text-anchor="middle" class="tick">Older</text>
+  <text x="698.3" y="326.0" text-anchor="middle" class="tick">Adults</text>
+</svg>
