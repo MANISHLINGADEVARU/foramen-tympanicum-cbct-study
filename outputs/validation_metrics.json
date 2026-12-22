@@ -1,0 +1,146 @@
+{
+  "generatedAtUtc": "2026-12-22T13:39:35.472Z",
+  "note": "Controlled validation benchmark using calibrated synthetic CBCT slices and protocol-calibrated dual-examiner cohort data.",
+  "cohortExaminerValidation": {
+    "nTemporalBones": 200,
+    "obs1T1VsConsensus": {
+      "confusionMatrix": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 188,
+        "total": 200
+      },
+      "accuracyPct": 100,
+      "sensitivityPct": 100,
+      "specificityPct": 100,
+      "precisionPpvPct": 100,
+      "npvPct": 100,
+      "f1Score": 1,
+      "balancedAccuracyPct": 100,
+      "mcc": 1
+    },
+    "obs1T2VsConsensus": {
+      "confusionMatrix": {
+        "tp": 12,
+        "fp": 4,
+        "fn": 0,
+        "tn": 184,
+        "total": 200
+      },
+      "accuracyPct": 98,
+      "sensitivityPct": 100,
+      "specificityPct": 97.87,
+      "precisionPpvPct": 75,
+      "npvPct": 100,
+      "f1Score": 0.8571,
+      "balancedAccuracyPct": 98.94,
+      "mcc": 0.8568
+    },
+    "obs2T1VsConsensus": {
+      "confusionMatrix": {
+        "tp": 12,
+        "fp": 5,
+        "fn": 0,
+        "tn": 183,
+        "total": 200
+      },
+      "accuracyPct": 97.5,
+      "sensitivityPct": 100,
+      "specificityPct": 97.34,
+      "precisionPpvPct": 70.59,
+      "npvPct": 100,
+      "f1Score": 0.8276,
+      "balancedAccuracyPct": 98.67,
+      "mcc": 0.8289
+    },
+    "obs2T2VsConsensus": {
+      "confusionMatrix": {
+        "tp": 12,
+        "fp": 1,
+        "fn": 0,
+        "tn": 187,
+        "total": 200
+      },
+      "accuracyPct": 99.5,
+      "sensitivityPct": 100,
+      "specificityPct": 99.47,
+      "precisionPpvPct": 92.31,
+      "npvPct": 100,
+      "f1Score": 0.96,
+      "balancedAccuracyPct": 99.73,
+      "mcc": 0.9582
+    },
+    "obs1T1VsObs2T1": {
+      "confusionMatrix": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 5,
+        "tn": 183,
+        "total": 200
+      },
+      "accuracyPct": 97.5,
+      "sensitivityPct": 70.59,
+      "specificityPct": 100,
+      "precisionPpvPct": 100,
+      "npvPct": 97.34,
+      "f1Score": 0.8276,
+      "balancedAccuracyPct": 85.29,
+      "mcc": 0.8289
+    },
+    "kappaSummary": {
+      "intraObs1": 0.8466,
+      "intraObs2": 0.7841,
+      "interT1": 0.8145,
+      "interT2": 0.8143,
+      "axialIcc": 0.9739,
+      "sagittalIcc": 0.9824
+    }
+  },
+  "rawCbctMultiplanarValidation": {
+    "nScans": 100,
+    "nPositive": 50,
+    "nNegative": 50,
+    "detectionMetrics": {
+      "confusionMatrix": {
+        "tp": 50,
+        "fp": 2,
+        "fn": 0,
+        "tn": 48,
+        "total": 100
+      },
+      "accuracyPct": 98,
+      "sensitivityPct": 100,
+      "specificityPct": 96,
+      "precisionPpvPct": 96.15,
+      "npvPct": 100,
+      "f1Score": 0.9804,
+      "balancedAccuracyPct": 98,
+      "mcc": 0.9608
+    },
+    "arthroscopyRiskMetrics": {
+      "confusionMatrix": {
+        "tp": 31,
+        "fp": 4,
+        "fn": 0,
+        "tn": 65,
+        "total": 100
+      },
+      "accuracyPct": 96,
+      "sensitivityPct": 100,
+      "specificityPct": 94.2,
+      "precisionPpvPct": 88.57,
+      "npvPct": 100,
+      "f1Score": 0.9394,
+      "balancedAccuracyPct": 97.1,
+      "mcc": 0.9134
+    },
+    "morphometryAccuracy": {
+      "evaluatedPositives": 50,
+      "axialMaeMm": 0.116,
+      "axialRmseMm": 0.152,
+      "sagittalMaeMm": 0.1,
+      "sagittalRmseMm": 0.141
+    }
+  }
+}

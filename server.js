@@ -145,6 +145,10 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
+  if (req.method === 'GET' && (pathname === '/blog' || pathname === '/blog/')) {
+    return sendFile(res, path.join(PUBLIC_DIR, 'blog.html'));
+  }
+
   if (req.method === 'GET') {
     const relPath = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
     const resolved = path.resolve(PUBLIC_DIR, relPath);

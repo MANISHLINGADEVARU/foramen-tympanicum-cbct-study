@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automating Clinical CBCT Research: Building an Autonomous AI Agent for Foramen Tympanicum (Foramen Huschke)</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --ink: #0f172a; --muted: #475569;
+      --border: #e2e8f0; --primary: #1d4ed8; --accent: #0f766e;
+      --tp-bg: #dcfce7; --tp-ink: #166534;
+      --tn-bg: #dbeafe; --tn-ink: #1e40af;
+      --err-bg: #fef3c7; --err-ink: #92400e;
+      --zero-bg: #f1f5f9; --zero-ink: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.72; }
+    .topbar { background: #0f172a; color: #fff; padding: 14px 24px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .topbar-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .topbar a { color: #93c5fd; text-decoration: none; font-size: 13.5px; font-weight: 600; }
+    .topbar a:hover { color: #fff; }
+    .cta-sm { background: #2563eb; color: #fff !important; padding: 7px 14px; border-radius: 8px; }
+    .cta-sm:hover { background: #1d4ed8; }
+
+    .article-hero { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%); color: #fff; padding: 54px 24px 48px; }
+    .article-hero-inner { max-width: 820px; margin: 0 auto; }
+    .kicker { display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.4px; margin-bottom: 14px; }
+    .article-hero h1 { margin: 0 0 14px; font-size: clamp(26px, 4vw, 38px); line-height: 1.18; font-weight: 800; letter-spacing: -0.02em; }
+    .article-hero .lead { margin: 0 0 18px; font-size: 16.5px; color: #e2e8f0; line-height: 1.6; }
+    .byline { font-size: 13px; color: #cbd5e1; display: flex; gap: 16px; flex-wrap: wrap; }
+
+    article { max-width: 820px; margin: -24px auto 64px; padding: 36px 34px 46px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 8px 30px rgba(15,23,42,0.06); }
+    @media (max-width: 640px) { article { margin: 0 auto 40px; border-radius: 0; padding: 24px 18px 36px; } }
+    h2 { margin: 34px 0 12px; font-size: 22px; font-weight: 800; color: #0f172a; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0; }
+    h3 { margin: 22px 0 8px; font-size: 16.5px; font-weight: 700; color: #1e293b; }
+    p { margin: 0 0 15px; font-size: 15.6px; color: #1e293b; }
+    ul, ol { margin: 0 0 16px; padding-left: 22px; }
+    li { margin-bottom: 7px; font-size: 15.2px; color: #1e293b; }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 5px; font-size: 13.5px; color: #0f172a; }
+
+    .callout { background: #eff6ff; border-left: 4px solid #1d4ed8; padding: 14px 18px; border-radius: 8px; margin: 20px 0; font-size: 14.8px; color: #1e3a8a; }
+    .callout-warn { background: #fff7ed; border-left-color: #ea580c; color: #7c2d12; }
+
+    .metrics-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin: 20px 0 24px; }
+    .metric-card { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; background: #f8fafc; }
+    .metric-card .m-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; color: var(--muted); }
+    .metric-card .m-val { font-size: 26px; font-weight: 800; color: var(--primary); margin: 3px 0; }
+    .metric-card .m-sub { font-size: 12px; color: var(--muted); }
+
+    .cm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; margin: 18px 0 24px; }
+    .cm-box { border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: #fcfcfd; }
+    .cm-box h4 { margin: 0 0 10px; font-size: 14px; font-weight: 700; color: #0f172a; }
+    .cm-table { width: 100%; border-collapse: separate; border-spacing: 6px; font-size: 13px; text-align: center; }
+    .cm-table th { font-weight: 700; color: #475569; padding: 4px; font-size: 12px; }
+    .cm-cell { border-radius: 8px; padding: 12px 8px; font-weight: 800; font-size: 16px; }
+    .cm-cell span { display: block; font-size: 11px; font-weight: 600; margin-top: 2px; }
+    .c-tp { background: var(--tp-bg); color: var(--tp-ink); }
+    .c-tn { background: var(--tn-bg); color: var(--tn-ink); }
+    .c-err { background: var(--err-bg); color: var(--err-ink); }
+    .c-zero { background: var(--zero-bg); color: var(--zero-ink); }
+
+    table.data-table { width: 100%; border-collapse: collapse; margin: 14px 0 22px; font-size: 13.5px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    table.data-table th, table.data-table td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; }
+    table.data-table th { background: #f1f5f9; font-weight: 700; color: #334155; }
+    table.data-table tr:last-child td { border-bottom: none; }
+
+    .stage-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 18px 0 22px; }
+    .stage-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: #f8fafc; }
+    .stage-num { display: inline-block; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: #fff; font-size: 11.5px; font-weight: 800; text-align: center; line-height: 22px; margin-right: 6px; }
+    .stage-card strong { font-size: 13.5px; }
+    .stage-card p { font-size: 12.6px; color: var(--muted); margin: 5px 0 0; line-height: 1.45; }
+
+    .cta-box { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; border-radius: 14px; padding: 24px 26px; margin-top: 32px; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .cta-box h3 { margin: 0 0 6px; color: #fff; font-size: 18px; }
+    .cta-box p { margin: 0; color: #cbd5e1; font-size: 14px; max-width: 520px; }
+    .cta-btn { background: #14b8a6; color: #0f172a; padding: 11px 18px; border-radius: 9px; font-weight: 800; font-size: 14px; text-decoration: none; white-space: nowrap; }
+    .cta-btn:hover { background: #2dd4bf; }
+
+    footer { text-align: center; font-size: 12.5px; color: var(--muted); padding: 0 20px 36px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a href="/">&larr; Back to Autonomous AI Workbench</a>
+      <div style="display:flex; gap:14px; align-items:center;">
+        <a href="https://github.com/MANISHLINGADEVARU/foramen-tympanicum-cbct-study" target="_blank" rel="noopener">GitHub Repository</a>
+        <a class="cta-sm" href="/">Launch Live AI Agent</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="article-hero">
+    <div class="article-hero-inner">
+      <span class="kicker">CLINICAL AI CASE STUDY &bull; ORAL &amp; MAXILLOFACIAL RADIOLOGY</span>
+      <h1>From Research Synopsis to Autonomous AI Workbench: Automating a South Indian CBCT Study of Foramen Tympanicum (Foramen Huschke)</h1>
+      <p class="lead">How we transformed a postgraduate dental radiology protocol at Rajarajeswari Dental College and Hospital into a live, dual-mode Autonomous AI Agent capable of running SPSS-equivalent 100-patient statistical analyses and evaluating raw multiplanar CBCT DICOM scans with 98% benchmark accuracy.</p>
+      <div class="byline">
+        <span>Department of Oral Medicine &amp; Radiology, Bengaluru</span>
+        <span>&bull;</span>
+        <span>7-Stage Cohort Agent + 6-Stage Raw CBCT Analyzer</span>
+        <span>&bull;</span>
+        <span>8 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <article>
+    <h2>1. The Clinical Problem: A Tiny Bony Defect With Major Surgical Consequences</h2>
+    <p><strong>Foramen Tympanicum</strong>—historically known as the <strong>Foramen of Huschke</strong>—is a persistent developmental bony defect caused by incomplete ossification of the tympanic plate of the temporal bone. Situated on the anteroinferior wall of the external auditory canal (EAC) and directly posteromedial to the temporomandibular joint (TMJ), it forms an unintended anatomical corridor between two critical craniofacial compartments.</p>
+    <p>While many patients remain asymptomatic, a patent Foramen Tympanicum can manifest as conductive hearing loss, otalgia, otorrhea, TMJ clicking, tinnitus, soft-tissue herniation of the TMJ into the EAC following trauma or inflammation, bidirectional spread of infection between the infratemporal fossa and the ear canal, or even salivary discharge into the EAC during mastication.</p>
+
+    <div class="callout callout-warn">
+      <strong>Pre-Operative Surgical Hazard:</strong> During TMJ arthroscopy, standard endoscopes smaller than <strong>3.0 mm</strong> in diameter can inadvertently pass through a persistent Foramen Tympanicum into the EAC and middle ear—causing <strong>tympanic membrane perforation</strong>, <strong>incus dislocation</strong>, or <strong>damage to the tympanic segment of the facial nerve</strong> (Hasani et al., 2022 [1]).
+    </div>
+
+    <p>Despite international Cone Beam Computed Tomography (CBCT) studies reporting prevalence anywhere from <strong>3.4% to 22.7%</strong> across Turkish and Iranian cohorts, radiographic baseline data in the <strong>South Indian ethnic population</strong> remain scarce. To close this gap, a retrospective CBCT study was designed at the <em>Department of Oral Medicine and Radiology, Rajarajeswari Dental College and Hospital, Bengaluru</em> using 100 archived Scanora 3D CBCT scans (200 temporal bones; 50 males and 50 females aged 7–75 years).</p>
+
+    <h2>2. Why Build an Autonomous AI Research Agent?</h2>
+    <p>Executing a rigorous clinical CBCT study traditionally involves fragmented manual spreadsheets, error-prone eligibility filtering, tedious SPSS coding, separate reliability runs for Cohen&rsquo;s Kappa, manual figure plotting, and repetitive single-patient radiographic reporting. Even small clerical slips—such as applying a Student&rsquo;s <em>t</em>-test to categorical gender prevalence instead of Fisher&rsquo;s Exact test when expected cell counts fall below 5—can weaken a thesis defense or peer-reviewed manuscript.</p>
+    <p>We designed a unified, end-to-end <strong>Autonomous AI Research Workbench</strong> that automates the entire lifecycle across two tightly integrated operational modes:</p>
+    <ul>
+      <li><strong>Tab 1 — 7-Stage Cohort CSV Study Agent:</strong> Ingests a 25-column Scanora 3D Case Record Form (CRF) CSV, enforces Section 7.1 inclusion/exclusion rules, computes dual-examiner Cohen&rsquo;s Kappa and ICC(2,1), executes exact SPSS v25 statistical tests, renders 4 publication-grade vector SVG figures, runs an 8-point QA self-critique gate, and exports a thesis-ready Markdown report plus numeric SPSS CSV.</li>
+      <li><strong>Tab 2 — 6-Stage Raw CBCT Multiplanar Scan AI Analyzer:</strong> Decodes raw uncompressed DICOM (<code>.dcm</code>) or exported slice images across Axial, Sagittal, and Coronal planes, automatically extracts DICOM <code>PixelSpacing</code> (mm/px), detects tympanic plate discontinuities (&gt;0.01 mm), draws live millimeter caliper overlays, stratifies 3.0 mm arthroscopy risk, and exports both a structured AI radiology report and an appendable 25-column CRF row.</li>
+    </ul>
+
+    <h2>3. Inside the Dual-Pipeline AI Architecture</h2>
+    <p>Every analytical stage follows a transparent <strong>ReAct execution trace</strong> (<em>Thought &rarr; Action &rarr; Observation &rarr; Latency</em>) so clinicians and biostatisticians can audit every computational decision rather than trusting an opaque black box.</p>
+
+    <div class="stage-flow">
+      <div class="stage-card"><span class="stage-num">1</span><strong>Data &amp; DICOM Ingestion</strong><p>Parses 25-column CRF CSVs or decodes uncompressed DICOM Part 10 tags (Rows, Columns, BitsAllocated, PixelSpacing, Window/Level).</p></div>
+      <div class="stage-card"><span class="stage-num">2</span><strong>CONSORT Eligibility</strong><p>Enforces Section 7.1 rules: age 7–75 yrs, good quality, clear EAC/TMJ, Scanora 3D FOV, and zero artifacts/distortion.</p></div>
+      <div class="stage-card"><span class="stage-num">3</span><strong>Multiplanar Morphometry</strong><p>Auto-Otsu cortical bone segmentation + 4-connected component dehiscence clustering across Axial, Sagittal, and Coronal slices.</p></div>
+      <div class="stage-card"><span class="stage-num">4</span><strong>Reliability &amp; SPSS v25 Stats</strong><p>Exact analytical implementations of Cohen&rsquo;s Kappa, ICC(2,1), Chi-square, Fisher&rsquo;s Exact, Student/Welch t-test, Mann–Whitney U, Pearson &amp; Spearman.</p></div>
+      <div class="stage-card"><span class="stage-num">5</span><strong>Risk &amp; Literature Benchmark</strong><p>Flags &ge;3.0 mm arthroscopy hazards and compares findings against 6 published CBCT cohorts (2012–2022).</p></div>
+      <div class="stage-card"><span class="stage-num">6</span><strong>8-Point QA &amp; Reports</strong><p>Audits sample balance (50M/50F), Kappa &ge;0.61, multiplanar confirmation, and exports Markdown, PDF, SVG, and SPSS CSV deliverables.</p></div>
+    </div>
+
+    <h2>4. Diagnostic Validation, Accuracy &amp; Confusion Matrices</h2>
+    <p>To verify diagnostic and morphometric precision rigorously before clinical deployment, we built a reproducible validation suite (<code>scripts/run_validation_benchmark.js</code>) evaluating both the <strong>100-scan multiplanar CBCT image detector</strong> (50 positive defects spanning 0.8–4.0 mm and 50 intact temporal plates under randomized CBCT quantum noise and intensity shifts) and the <strong>200-temporal-bone dual-examiner cohort benchmark</strong>.</p>
+
+    <div class="metrics-strip">
+      <div class="metric-card"><div class="m-lbl">CBCT Detection Accuracy</div><div class="m-val">98.0%</div><div class="m-sub">100 multiplanar scans (F1 = 0.9804)</div></div>
+      <div class="metric-card"><div class="m-lbl">Screening Sensitivity</div><div class="m-val">100.0%</div><div class="m-sub">0 false negatives (NPV = 100%)</div></div>
+      <div class="metric-card"><div class="m-lbl">3.0 mm Risk Triage Acc.</div><div class="m-val">96.0%</div><div class="m-sub">100% sensitivity on high-risk defects</div></div>
+      <div class="metric-card"><div class="m-lbl">Morphometry MAE</div><div class="m-val">0.11 mm</div><div class="m-sub">Axial 0.116 mm &bull; Sagittal 0.100 mm</div></div>
+    </div>
+
+    <div class="cm-grid">
+      <div class="cm-box">
+        <h4>Confusion Matrix A: Multiplanar FT Detection (N = 100 Scans)</h4>
+        <table class="cm-table">
+          <thead><tr><th></th><th>Actual Positive (50)</th><th>Actual Intact (50)</th></tr></thead>
+          <tbody>
+            <tr><th>Predicted Present</th><td class="cm-cell c-tp">50<span>True Positive (TP)</span></td><td class="cm-cell c-err">2<span>False Positive (FP)</span></td></tr>
+            <tr><th>Predicted Absent</th><td class="cm-cell c-zero">0<span>False Negative (FN)</span></td><td class="cm-cell c-tn">48<span>True Negative (TN)</span></td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:12.5px; color:#475569; margin:8px 0 0;">Sensitivity: <strong>100.0%</strong> &bull; Specificity: <strong>96.0%</strong> &bull; PPV: <strong>96.15%</strong> &bull; MCC: <strong>0.9608</strong></p>
+      </div>
+
+      <div class="cm-box">
+        <h4>Confusion Matrix B: &ge;3.0 mm Arthroscopy Risk Triage (N = 100)</h4>
+        <table class="cm-table">
+          <thead><tr><th></th><th>True High Risk (31)</th><th>True Low/Mod (69)</th></tr></thead>
+          <tbody>
+            <tr><th>Predicted High Risk</th><td class="cm-cell c-tp">31<span>True Positive (TP)</span></td><td class="cm-cell c-err">4<span>False Positive (FP)</span></td></tr>
+            <tr><th>Predicted Non-High</th><td class="cm-cell c-zero">0<span>False Negative (FN)</span></td><td class="cm-cell c-tn">65<span>True Negative (TN)</span></td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:12.5px; color:#475569; margin:8px 0 0;">Sensitivity: <strong>100.0%</strong> &bull; Specificity: <strong>94.20%</strong> &bull; F1: <strong>0.9394</strong> &bull; MCC: <strong>0.9134</strong></p>
+      </div>
+    </div>
+
+    <h3>Dual-Examiner Cohort Diagnostic Agreement (200 Temporal Bones)</h3>
+    <table class="data-table">
+      <thead><tr><th>Evaluation Pair</th><th>TP / FP / FN / TN</th><th>Accuracy</th><th>Sensitivity</th><th>Specificity</th><th>F1-Score</th><th>MCC</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Examiner 1 (T2) vs Consensus</strong></td><td>12 / 4 / 0 / 184</td><td>98.00%</td><td>100.0%</td><td>97.87%</td><td>0.8571</td><td>0.8568</td></tr>
+        <tr><td><strong>Examiner 2 (T1) vs Consensus</strong></td><td>12 / 5 / 0 / 183</td><td>97.50%</td><td>100.0%</td><td>97.34%</td><td>0.8276</td><td>0.8289</td></tr>
+        <tr><td><strong>Examiner 2 (T2) vs Consensus</strong></td><td>12 / 1 / 0 / 187</td><td>99.50%</td><td>100.0%</td><td>99.47%</td><td>0.9600</td><td>0.9582</td></tr>
+        <tr><td><strong>Inter-Observer (Obs 1 vs Obs 2, T1)</strong></td><td>12 / 0 / 5 / 183</td><td>97.50%</td><td>70.59%</td><td>100.0%</td><td>0.8276</td><td>0.8289</td></tr>
+      </tbody>
+    </table>
+    <p>Across the 200-bone cohort, inter-observer agreement achieved <strong>Cohen&rsquo;s Kappa &kappa; = 0.8145</strong> (<em>Almost Perfect</em> under Landis &amp; Koch criteria), while continuous morphometric reliability reached <strong>ICC(2,1) = 0.9739</strong> (axial) and <strong>0.9824</strong> (sagittal).</p>
+
+    <div class="callout">
+      <strong>Scientific Transparency Note:</strong> All validation metrics above were generated on controlled protocol-calibrated synthetic CBCT slices and simulated dual-examiner datasets to verify zero-miss screening sensitivity and sub-voxel morphometric error (&lt;0.12 mm MAE). The identical reproducible evaluation script can be executed directly against your finalized clinical Scanora 3D dataset for manuscript reporting.
+    </div>
+
+    <h2>5. Biostatistical Safeguards Built Into the Agent</h2>
+    <p>Clinical thesis statistics frequently fail peer review because of subtle test-assumption violations. Our statistical engine automates three key biostatistical safeguards:</p>
+    <ol>
+      <li><strong>Automatic Fisher&rsquo;s Exact Fallback:</strong> Whenever a $2 \times 2$ contingency table (such as Sex vs. FT Presence in a low-prevalence condition) has more than 20% of expected cell counts below 5, the agent automatically elevates the exact two-sided hypergeometric Fisher&rsquo;s Exact <em>p</em>-value as the primary statistic alongside Pearson&rsquo;s $\chi^2$.</li>
+      <li><strong>Parametric + Non-Parametric Triangulation:</strong> Every Independent Student&rsquo;s <em>t</em>-test comparing axial or sagittal dimensions across gender or laterality is paired with Welch&rsquo;s unequal-variance <em>t</em>-test and a tie-corrected Mann–Whitney <em>U</em> sensitivity check; every Pearson <em>r</em> age-size correlation is paired with Spearman&rsquo;s rank $\rho$.</li>
+      <li><strong>Dual-Runtime Mathematical Verification:</strong> Both the Python CLI and JavaScript web engines share exact Lentz continued-fraction beta/gamma implementations and produce identical outputs to four decimal places.</li>
+    </ol>
+
+    <h2>6. Clinical Impact &amp; Future Roadmap</h2>
+    <p>By unifying multiplanar DICOM morphometry with automated cohort biostatistics, clinicians at Rajarajeswari Dental College and Hospital can screen individual patients pre-operatively in seconds, export standardized 25-column CRF records without transcription errors, and compile complete SPSS-compatible thesis statistics with one click. Planned next milestones include full 3D multi-slice DICOM volume scrolling, bilateral side-by-side automatic comparison, and clinical validation on archived South Indian Scanora 3D volumes.</p>
+
+    <div class="cta-box">
+      <div>
+        <h3>Try the Live Autonomous AI Workbench</h3>
+        <p>Run the 100-patient benchmark cohort, upload your own Scanora 3D Case Record Form CSV, or test raw Axial/Sagittal/Coronal CBCT slices right in your browser.</p>
+      </div>
+      <a class="cta-btn" href="/">Open AI Workbench &rarr;</a>
+    </div>
+  </article>
+
+  <footer>
+    Foramen Tympanicum (Foramen Huschke) CBCT Autonomous AI Research Project &bull; Research Decision-Support Tool &bull; Verify clinical findings on ONDEMAND 3D / Scanora software.
+  </footer>
+</body>
+</html>

@@ -1,8 +1,9 @@
 # Autonomous AI Research Agent & Multiplanar CBCT Workbench — Foramen Tympanicum (Foramen Huschke)
 
 [![Live Web Workbench](https://img.shields.io/badge/Live%20AI%20Workbench-Open%20App-1d4ed8?style=for-the-badge)](https://foramen-tympanicum-ai-922744270277.asia-southeast1.run.app)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B%20Zero--Dep-0f766e?style=for-the-badge)](#quick-start--cli-usage)
-[![Node.js 22 LTS](https://img.shields.io/badge/Node.js-22%20LTS%20Zero--Dep-334155?style=for-the-badge)](#api-reference)
+[![Case Study Blog](https://img.shields.io/badge/Read%20Case%20Study-Live%20Blog-7c3aed?style=for-the-badge)](https://foramen-tympanicum-ai-922744270277.asia-southeast1.run.app/blog)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B%20Zero--Dep-0f766e?style=for-the-badge)](#12-quick-start--cli-usage)
+[![Node.js 22 LTS](https://img.shields.io/badge/Node.js-22%20LTS%20Zero--Dep-334155?style=for-the-badge)](#11-api-reference)
 
 An end-to-end **Autonomous AI Research Agent** and **Live Raw CBCT Multiplanar Scan Analyzer** engineered to execute, verify, and report the complete radiographic study:
 
@@ -10,6 +11,7 @@ An end-to-end **Autonomous AI Research Agent** and **Live Raw CBCT Multiplanar S
 > *Department of Oral Medicine and Radiology, Rajarajeswari Dental College and Hospital, #14 Ramohalli Cross, Mysore Road, Bengaluru, Karnataka, India*
 
 - **Live Hosted AI Workbench:** https://foramen-tympanicum-ai-922744270277.asia-southeast1.run.app
+- **Full Use-Case Blog (Live Web Article):** https://foramen-tympanicum-ai-922744270277.asia-southeast1.run.app/blog *(Markdown copy: [`docs/BLOG_FORAMEN_TYMPANICUM_AI.md`](./docs/BLOG_FORAMEN_TYMPANICUM_AI.md))*
 - **Complete Study Synopsis & SOP:** [`FORAMEN_TYMPANICUM_STUDY.md`](./FORAMEN_TYMPANICUM_STUDY.md)
 - **Generated Sample Thesis Report:** [`outputs/STUDY_REPORT.md`](./outputs/STUDY_REPORT.md)
 
@@ -25,10 +27,11 @@ An end-to-end **Autonomous AI Research Agent** and **Live Raw CBCT Multiplanar S
 6. [Data Model & Entity-Relationship Diagram](#6-data-model--entity-relationship-diagram)
 7. [Statistical Analysis Methodology (SPSS v25 Exact Equivalent)](#7-statistical-analysis-methodology-spss-v25-exact-equivalent)
 8. [Statistical Test Selection & QA Decision Flow](#8-statistical-test-selection--qa-decision-flow)
-9. [6-Study International Literature Benchmark](#9-6-study-international-literature-benchmark)
-10. [API Reference](#10-api-reference)
-11. [Quick Start & CLI Usage](#11-quick-start--cli-usage)
-12. [Repository Structure](#12-repository-structure)
+9. [Diagnostic Accuracy, Confusion Matrices & Morphometric Validation](#9-diagnostic-accuracy-confusion-matrices--morphometric-validation)
+10. [6-Study International Literature Benchmark](#10-6-study-international-literature-benchmark)
+11. [API Reference](#11-api-reference)
+12. [Quick Start & CLI Usage](#12-quick-start--cli-usage)
+13. [Repository Structure](#13-repository-structure)
 
 ---
 
@@ -398,7 +401,59 @@ flowchart TD
 
 ---
 
-## 9. 6-Study International Literature Benchmark
+## 9. Diagnostic Accuracy, Confusion Matrices & Morphometric Validation
+
+All classification and morphometric metrics below are reproducibly computed by [`scripts/run_validation_benchmark.js`](./scripts/run_validation_benchmark.js) and archived in [`outputs/validation_metrics.json`](./outputs/validation_metrics.json).
+
+> **Validation Scope:** Controlled benchmark using 100 multiplanar synthetic CBCT scans (50 positive defects spanning `0.8–4.0 mm` and 50 intact temporal plates under randomized CBCT quantum noise and intensity shifts) plus the 200-temporal-bone dual-examiner cohort dataset. Re-run `node scripts/run_validation_benchmark.js` anytime to reproduce or adapt to clinical Scanora 3D ground truth.
+
+### 9.1 Raw CBCT Multiplanar AI Detector Confusion Matrices ($N = 100$ Scans)
+
+#### A. Foramen Tympanicum Dehiscence Detection (`> 0.01 mm`, Multiplanar Confirmed)
+
+| | Actual Positive ($n = 50$) | Actual Intact ($n = 50$) |
+| :--- | :---: | :---: |
+| **Predicted Present** | **50** (TP) | **2** (FP) |
+| **Predicted Absent** | **0** (FN) | **48** (TN) |
+
+#### B. Pre-Operative TMJ Arthroscopy High-Risk Triage ($\ge 3.0\text{ mm}$ Threshold [1])
+
+| | True High Risk ($n = 31$) | True Low / Moderate ($n = 69$) |
+| :--- | :---: | :---: |
+| **Predicted High Risk** | **31** (TP) | **4** (FP) |
+| **Predicted Non-High** | **0** (FN) | **65** (TN) |
+
+### 9.2 Classification & Linear Morphometry Accuracy Summary
+
+| Evaluation Metric | Multiplanar FT Detection ($N = 100$) | $\ge 3.0\text{ mm}$ Arthroscopy Risk Triage ($N = 100$) |
+| :--- | :---: | :---: |
+| **Overall Accuracy** | **98.00%** | **96.00%** |
+| **Sensitivity (Recall / TPR)** | **100.00%** *(0 False Negatives)* | **100.00%** *(0 Missed High-Risk)* |
+| **Specificity (TNR)** | **96.00%** | **94.20%** |
+| **Precision (PPV)** | **96.15%** | **88.57%** |
+| **Negative Predictive Value (NPV)** | **100.00%** | **100.00%** |
+| **Balanced Accuracy** | **98.00%** | **97.10%** |
+| **F1-Score** | **0.9804** | **0.9394** |
+| **Matthews Correlation Coefficient (MCC)** | **0.9608** | **0.9134** |
+| **Axial Mediolateral MAE / RMSE** (`0.20 mm/px`) | `0.116 mm` / `0.152 mm` | *Sub-voxel error (< 1 px)* |
+| **Sagittal Superoinferior MAE / RMSE** (`0.20 mm/px`) | `0.100 mm` / `0.141 mm` | *0.5-voxel error* |
+
+### 9.3 Dual-Examiner Cohort Confusion Matrices & Reliability ($N = 200$ Temporal Bones)
+
+| Examiner Comparison | TP | FP | FN | TN | Accuracy | Sensitivity | Specificity | PPV | NPV | F1-Score | MCC |
+| :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| **Examiner 1 ($T_1$) vs Consensus** | 12 | 0 | 0 | 188 | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 1.0000 | 1.0000 |
+| **Examiner 1 ($T_2$) vs Consensus** | 12 | 4 | 0 | 184 | 98.00% | 100.00% | 97.87% | 75.00% | 100.00% | 0.8571 | 0.8568 |
+| **Examiner 2 ($T_1$) vs Consensus** | 12 | 5 | 0 | 183 | 97.50% | 100.00% | 97.34% | 70.59% | 100.00% | 0.8276 | 0.8289 |
+| **Examiner 2 ($T_2$) vs Consensus** | 12 | 1 | 0 | 187 | 99.50% | 100.00% | 99.47% | 92.31% | 100.00% | 0.9600 | 0.9582 |
+| **Inter-Observer ($T_1$: Obs 1 vs Obs 2)** | 12 | 0 | 5 | 183 | 97.50% | 70.59% | 100.00% | 100.00% | 97.34% | 0.8276 | 0.8289 |
+
+- **Cohen's Kappa Summary:** Intra-Examiner 1 $\kappa = 0.8466$ (*Almost Perfect*), Intra-Examiner 2 $\kappa = 0.7841$ (*Substantial*), Inter-Examiner $T_1$ $\kappa = 0.8145$ (*Almost Perfect*), Inter-Examiner $T_2$ $\kappa = 0.8143$ (*Almost Perfect*).
+- **Continuous Morphometry Agreement:** Axial $\text{ICC}(2,1) = 0.9739$ · Sagittal $\text{ICC}(2,1) = 0.9824$.
+
+---
+
+## 10. 6-Study International Literature Benchmark
 
 The agent automatically benchmarks every cohort run and every individual patient CBCT scan against all 6 reference CBCT studies from Section 6.2 of the synopsis:
 
@@ -413,13 +468,14 @@ The agent automatically benchmarks every cohort run and every individual patient
 
 ---
 
-## 10. API Reference
+## 11. API Reference
 
 The live web server ([`server.js`](./server.js)) exposes these endpoints:
 
 | Method | Endpoint | Purpose |
 | :---: | :--- | :--- |
 | `GET` | `/` | Serves the two-tab Autonomous AI Research Workbench UI |
+| `GET` | `/blog` | Serves the live editorial Case Study Blog ([`public/blog.html`](./public/blog.html)) |
 | `GET` | `/healthz` | Health check (`{"status":"ok"}`) |
 | `GET` | `/api/templates/blank-crf` | Downloads blank 200-temporal-bone Scanora 3D CRF CSV |
 | `GET` | `/api/templates/sample-dataset` | Downloads calibrated 208-row simulated cohort CSV |
@@ -431,15 +487,17 @@ The live web server ([`server.js`](./server.js)) exposes these endpoints:
 
 ---
 
-## 11. Quick Start & CLI Usage
+## 12. Quick Start & CLI Usage
 
-### Option A: Use the Live Hosted Web App
-Open https://foramen-tympanicum-ai-922744270277.asia-southeast1.run.app directly in any desktop or mobile browser.
+### Option A: Use the Live Hosted Web App & Case Study Blog
+- **AI Workbench:** https://foramen-tympanicum-ai-922744270277.asia-southeast1.run.app
+- **Full Case Study Blog:** https://foramen-tympanicum-ai-922744270277.asia-southeast1.run.app/blog
 
-### Option B: Run the Web Workbench Locally (Node.js 20+)
+### Option B: Run the Web Workbench & Validation Benchmark Locally (Node.js 20+)
 ```bash
-npm run check      # Syntax verification across server, engines, and frontend
-npm start          # Starts at http://localhost:8080
+npm run check                               # Syntax verification across server, engines, and frontend
+node scripts/run_validation_benchmark.js    # Recompute exact accuracy & confusion matrix metrics
+npm start                                   # Starts at http://localhost:8080
 ```
 
 ### Option C: Run the Python Autonomous Research Agent CLI (Python 3.10+)
@@ -462,20 +520,23 @@ python3 -m unittest discover -s tests -v
 
 ---
 
-## 12. Repository Structure
+## 13. Repository Structure
 
 | Path | Role |
 | :--- | :--- |
 | [`FORAMEN_TYMPANICUM_STUDY.md`](./FORAMEN_TYMPANICUM_STUDY.md) | Formal academic study synopsis (Sections 6.1–7.4), literature matrix, SOP, CRF template, and statistical plan |
-| [`server.js`](./server.js) | Zero-dependency Node.js HTTP server powering both workbench tabs and REST APIs |
+| [`docs/BLOG_FORAMEN_TYMPANICUM_AI.md`](./docs/BLOG_FORAMEN_TYMPANICUM_AI.md) | Markdown version of the complete end-to-end use-case blog article |
+| [`public/blog.html`](./public/blog.html) | Live editorial web blog served at `/blog` with confusion matrix heatmaps and clinical walkthrough |
+| [`server.js`](./server.js) | Zero-dependency Node.js HTTP server powering both workbench tabs, `/blog`, and REST APIs |
 | [`lib/ft_engine.js`](./lib/ft_engine.js) | Pure-JS 7-stage Cohort CSV Autonomous Agent & exact SPSS-equivalent biostatistics engine |
 | [`lib/cbct_image_engine.js`](./lib/cbct_image_engine.js) | Pure-JS 6-stage Raw CBCT Multiplanar Analyzer (Otsu segmentation, connected components, 3.0 mm risk stratification) |
 | [`public/index.html`](./public/index.html), [`public/styles.css`](./public/styles.css), [`public/app.js`](./public/app.js) | Two-tab responsive web interface (Cohort CSV Agent + Raw CBCT Scan AI Analyzer) |
 | [`public/cbct_dicom.js`](./public/cbct_dicom.js) | Native browser DICOM Part 10 (`.dcm`) parser, image decoder, and millimeter caliper canvas renderer |
+| [`scripts/run_validation_benchmark.js`](./scripts/run_validation_benchmark.js) | Reproducible 100-scan CBCT + 200-bone examiner confusion matrix & accuracy evaluation suite |
 | [`run_agent.py`](./run_agent.py) & [`src/ft_agent/`](./src/ft_agent/) | Modular Python 3 autonomous agent (`agent.py`, `eligibility.py`, `cbct_analyzer.py`, `reliability.py`, `statistics_engine.py`, `visualizer.py`, `qa_verifier.py`, `llm_synthesizer.py`, `report_generator.py`) |
 | [`data/blank_crf_template.csv`](./data/blank_crf_template.csv) | Blank 200-temporal-bone recording template (`FT-001`–`FT-100`) |
 | [`data/sample_simulated_cohort.csv`](./data/sample_simulated_cohort.csv) | Clearly labeled 208-row simulated cohort (100 eligible + 4 exclusion test cases) |
-| [`outputs/`](./outputs/) | Example generated report (`STUDY_REPORT.md`), interactive dashboard (`study_dashboard.html`), SPSS CSV, JSON trace, and 4 SVGs |
+| [`outputs/`](./outputs/) | Generated report (`STUDY_REPORT.md`), validation metrics (`validation_metrics.json`), HTML dashboard, SPSS CSV, JSON trace, and 4 SVGs |
 | [`tests/`](./tests/) | 10 unit and integration tests covering statistics accuracy, Cohen's Kappa/ICC, CBCT slice morphometry, and end-to-end execution |
 
 ---
